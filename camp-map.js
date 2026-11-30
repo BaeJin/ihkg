@@ -144,8 +144,8 @@ window.GuildMap = (() => {
     {id:'prep',title:'보조주방',shape:'M89 48H147V141H89Z',x:118,y:100,icon:'pot',files:['kitchen-clean.webp']},
     {id:'wc1',title:'화장실 1',shape:'M147 48H204V141H147Z',x:175,y:100,icon:'wc',files:[]},
     {id:'wc2',title:'화장실 2',shape:'M204 48H261V141H204Z',x:232,y:100,icon:'wc',files:[]},
-    ...[3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
-      shape:`M${321+i*72} 48h72v93h-72Z`,x:357+i*72,y:100,icon:'bed',files:[]})),
+    ...[4,3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
+      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',files:[]})),
     {id:'lounge',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
     {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camping-plan.webp?v=5'],preview:true}
   ];
@@ -167,7 +167,7 @@ window.GuildMap = (() => {
   function interiorPlan(){
     return `<svg class="inside-plan" viewBox="0 0 620 379" aria-label="Center Camp HKG 시설 배치도">
       <rect class="inside-outline" x="14" y="48" width="589" height="309"/>
-      <rect x="261" y="48" width="60" height="93" fill="#bcb3a733"/>
+      <rect x="477" y="48" width="60" height="93" fill="#cbc8c3" stroke="#a79c8b" role="img" aria-label="사용할 수 없는 공간"/>
       ${insideSpaces.map(p=>`<g class="inside-space" data-inside="${p.id}" role="button" tabindex="0" aria-label="${p.title}" aria-pressed="false">
         <path class="floor-zone" d="${p.shape}"/>
         ${p.icon?`<g transform="translate(${p.x} ${p.y-23}) scale(.6)">${insideIcon(p.icon)}</g>`:''}

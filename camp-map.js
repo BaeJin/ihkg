@@ -124,7 +124,7 @@ window.GuildMap = (() => {
       `<button class="offsite-parking" data-guide="${id}" aria-label="${title}" aria-haspopup="dialog" title="${title}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon}</svg><span>${label}</span></button>`
     ).join('');
   }
-  function render(){return `<section class="field-guide abstract-guide"><div class="field-heading map-heading"><h1 class="guild-wordmark" aria-label="2026 HKG GUILD CAMP"><span class="wordmark-top">2026 HKG</span><span class="wordmark-name">GUILD CAMP</span></h1><div class="map-shortcuts">${shortcutButtons()}</div></div><div class="abstract-map">${terrain()}</div></section>`;}
+  function render(){return `<section class="field-guide abstract-guide"><div class="field-heading map-heading"><h1 class="guild-wordmark"><img src="guildhouse-logo.webp" alt="2026 HKG Guild House" width="120" height="80"></h1><div class="map-shortcuts">${shortcutButtons()}</div></div><div class="abstract-map">${terrain()}</div></section>`;}
 
   function modal(content){
     let d=document.querySelector('#campDialog');

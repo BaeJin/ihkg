@@ -119,9 +119,9 @@ function openEventForm(){
     <label>프로그램 이름<input name="name" maxlength="100" required></label>
     <label>여는 사람<input name="host" maxlength="40" required></label>
     <label>구분<select name="type" required><option>액티비티</option><option>공유회</option><option>기여활동</option></select></label>
-    <small id="date-limit">2026년 12월 4일~6일이 포함된 일정은 등록할 수 없습니다.</small>
-    <div class="event-period"><label>시작날짜<input type="date" aria-describedby="date-limit" name="startDate" required></label><label>시작시각<input type="time" name="startTime" required></label>
-    <label>종료날짜<input type="date" aria-describedby="date-limit" name="endDate" required></label><label>종료시각<input type="time" name="endTime" required></label></div>
+    <small id="date-limit">행사 기간인 2026년 12월 4일~6일 중 선택해주세요.</small>
+    <div class="event-period"><label>시작날짜<input type="date" min="2026-12-04" max="2026-12-06" aria-describedby="date-limit" name="startDate" required></label><label>시작시각<input type="time" name="startTime" required></label>
+    <label>종료날짜<input type="date" min="2026-12-04" max="2026-12-06" aria-describedby="date-limit" name="endDate" required></label><label>종료시각<input type="time" name="endTime" required></label></div>
     <label>비고 (선택)<textarea name="note" maxlength="800" rows="2"></textarea></label>
     <p role="status"></p><div><button type="button" class="detail-action">닫기</button> <button type="submit" class="detail-action">등록하기</button></div></form>`;
   const form=body.querySelector('form'), fields=form.elements, status=form.querySelector('[role=status]');
@@ -138,28 +138,32 @@ function openEventForm(){
       }
     }).catch(()=>{});
   form.querySelector('[type=button]').onclick=()=>dialog.close();
-  function overlapsBlockedDates(start,end){
-    return start && end && start<='2026-12-06' && end>='2026-12-04';
-  }
-  const dateWarning=form.querySelector('#date-limit').textContent;
-  for(const field of [fields.startDate,fields.endDate]){
+  const seoulNow=new Intl.DateTimeFormat('sv-SE',{
+    timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  }).formatToParts(new Date());
+  const parts=Object.fromEntries(seoulNow.map(({type,value})=>[type,value]));
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
+  const {min,max}=fields.startDate;
+  fields.startDate.value=today<min?min:today>max?max:today;
+  fields.endDate.value=fields.startDate.value;
+  fields.startTime.value=today<min?'00:00':parts.hour+':'+parts.minute;
+  fields.endTime.value=fields.startTime.value;
+  fields.startDate.onchange=()=>{
+    if(!fields.endDate.value || fields.endDate.value<fields.startDate.value)
+      fields.endDate.value=fields.startDate.value;
+  };
+  let timeChosen=false;
+  for(const [field,other] of [[fields.startTime,fields.endTime],[fields.endTime,fields.startTime]]){
     field.onchange=()=>{
-      const value=field.value;
-      if(overlapsBlockedDates(value,value) || overlapsBlockedDates(fields.startDate.value,fields.endDate.value)){
-        field.value='';
-        status.textContent=dateWarning;
-        return;
-      }
-      if(status.textContent===dateWarning)status.textContent='';
-      if(field===fields.startDate && !fields.endDate.value)fields.endDate.value=value;
+      if(!field.value)return;
+      if(!timeChosen || !other.value)other.value=field.value;
+      timeChosen=true;
     };
   }
   form.onsubmit=async e=>{
     e.preventDefault();
     const values=Object.fromEntries(new FormData(form));
-    if(overlapsBlockedDates(values.startDate,values.endDate)){
-      status.textContent=dateWarning;return;
-    }
     if(values.endDate+'T'+values.endTime<=values.startDate+'T'+values.startTime){
       status.textContent='종료 일시는 시작 일시보다 늦어야 합니다.';return;
     }

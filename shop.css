@@ -5,3 +5,6 @@ body:has(.guild-shop) main{background:#f5f1e9}.guild-shop{padding:20px 22px 24px
 
 
 .shop-keyring-photo{display:block;width:100%;height:auto}.shop-collection-title p{font-size:14px;line-height:1.7;word-break:keep-all}.shop-product-footer span{font-size:13px}
+
+.shop-product-photo{position:relative;margin:0}
+.shop-product-photo figcaption{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 6px;border-radius:4px;background:rgba(37,30,25,.78);color:white;font-size:11px;line-height:1.4;text-align:right;word-break:keep-all}

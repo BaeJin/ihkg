@@ -12,7 +12,7 @@ window.GuildShop = (() => {
 
   function card(product) {
     return `<article class="shop-product" data-shop-product="${product.id}">
-      ${productImage(product)}
+      <figure class="shop-product-photo">${productImage(product)}<figcaption>AI로 생성된 예상도입니다. 실물은 조금 다를 수 있습니다.</figcaption></figure>
       <div class="shop-product-body"><h3>${product.name}</h3>
       <div class="shop-product-footer"><strong>${product.price}타코</strong><span>20개 한정</span></div></div>
     </article>`;

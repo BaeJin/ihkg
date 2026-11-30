@@ -86,7 +86,7 @@ const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 async function refreshEvents(){if(eventLoading)return;eventLoading=true;eventState='loading';if(tab==='events')render();try{events=await GuildEvents.load();eventState='ready'}catch{eventState='error'}finally{eventLoading=false;if(tab==='events')render()}}
 function eventDays(){return [['all','ALL','전체'],...[...new Set(events.map(e=>e.day))].sort().map(d=>d==='pending'?[d,'TBD','미정']:[d,d.slice(5).replace('-','/'),['일','월','화','수','목','금','토'][new Date(d+'T12:00:00').getDay()]])]}
 
-let tab='map',day='all',query='',category='전체',onlyFav=false,showEnded=false,zoom=1;let saved;try{saved=new Set(JSON.parse(localStorage.getItem('iguild-favorites')||'[]'))}catch{saved=new Set()}
+let tab='map',day='all',query='',category='전체',showEnded=false,zoom=1;
 const $=s=>document.querySelector(s),main=$('#main');const icons={map:'Map',events:'Events',shop:'Shop',more:'More',search:'Search'};
 function eventStatus(e, now=Date.now()){
   if(Number.isFinite(e.endAt) && now>=e.endAt)return 'ended';
@@ -96,8 +96,7 @@ function eventStatus(e, now=Date.now()){
 // Build Events controls here so previously cached page shells can also start.
 $('#floating').innerHTML='<button type="button" id="new-event" aria-label="이벤트 등록" title="이벤트 등록">+</button><button type="button" id="refresh-events" aria-label="새로고침" title="새로고침">↻</button>';
 $('#filter')?.remove();
-function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&(!onlyFav||saved.has(e.id))&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase()))}
-function favorite(id){saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('iguild-favorites',JSON.stringify([...saved]))}catch{}render()}
+function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase()))}
 function eventSummary(e, heading) {
   const byline = e.camp && e.camp !== '진행자 미정' ? `${e.type} - ${e.camp}` : e.type;
   return `<span class="event-kind">${byline}</span>
@@ -108,8 +107,7 @@ function eventSummary(e, heading) {
 function row(event) {
   const e = Object.fromEntries(Object.entries(event).map(([k,v]) => [k,escapeHTML(v)]));
   const live=eventStatus(event)==='live';
-  return `<article class="row event-card${live?' is-live':''}"><button class="open" data-open="${e.id}">${live?'<span class="event-live-label">진행 중</span>':''}${eventSummary(e,'h3')}</button>
-    <button class="heart ${saved.has(e.id)?'on':''}" aria-label="${e.name} 즐겨찾기" aria-pressed="${saved.has(e.id)}" data-save="${e.id}">${saved.has(e.id)?'♥':'♡'}</button></article>`;
+  return `<article class="row event-card${live?' is-live':''}"><button class="open" data-open="${e.id}">${live?'<span class="event-live-label">진행 중</span>':''}${eventSummary(e,'h3')}</button></article>`;
 }
 function list(){if(eventState==='loading'&&!events.length)return '<div class="empty" role="status">프로그램을 불러오는 중입니다…</div>';if(eventState==='error'&&!events.length)return '<div class="empty" role="alert">프로그램을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해주세요.</div>';return filtered().map(row).join('')||'<div class="empty">표시할 항목이 없어요.<br>검색어나 필터를 바꿔보세요.</div>'}
 function search(){return `<label class="search">⌕ <input id="query" aria-label="프로그램 검색" placeholder="Search events, camps…" value=""></label>`}
@@ -121,8 +119,9 @@ function openEventForm(){
     <label>프로그램 이름<input name="name" maxlength="100" required></label>
     <label>여는 사람<input name="host" maxlength="40" required></label>
     <label>구분<select name="type" required><option>액티비티</option><option>공유회</option><option>기여활동</option></select></label>
-    <div class="event-period"><label>시작날짜<input type="date" name="startDate" required></label><label>시작시각<input type="time" name="startTime" required></label>
-    <label>종료날짜<input type="date" name="endDate" required></label><label>종료시각<input type="time" name="endTime" required></label></div>
+    <small id="date-limit">2026년 12월 4일~6일이 포함된 일정은 등록할 수 없습니다.</small>
+    <div class="event-period"><label>시작날짜<input type="date" aria-describedby="date-limit" name="startDate" required></label><label>시작시각<input type="time" name="startTime" required></label>
+    <label>종료날짜<input type="date" aria-describedby="date-limit" name="endDate" required></label><label>종료시각<input type="time" name="endTime" required></label></div>
     <label>비고 (선택)<textarea name="note" maxlength="800" rows="2"></textarea></label>
     <p role="status"></p><div><button type="button" class="detail-action">닫기</button> <button type="submit" class="detail-action">등록하기</button></div></form>`;
   const form=body.querySelector('form'), fields=form.elements, status=form.querySelector('[role=status]');
@@ -139,10 +138,28 @@ function openEventForm(){
       }
     }).catch(()=>{});
   form.querySelector('[type=button]').onclick=()=>dialog.close();
-  fields.startDate.onchange=()=>{if(!fields.endDate.value)fields.endDate.value=fields.startDate.value;};
+  function overlapsBlockedDates(start,end){
+    return start && end && start<='2026-12-06' && end>='2026-12-04';
+  }
+  const dateWarning=form.querySelector('#date-limit').textContent;
+  for(const field of [fields.startDate,fields.endDate]){
+    field.onchange=()=>{
+      const value=field.value;
+      if(overlapsBlockedDates(value,value) || overlapsBlockedDates(fields.startDate.value,fields.endDate.value)){
+        field.value='';
+        status.textContent=dateWarning;
+        return;
+      }
+      if(status.textContent===dateWarning)status.textContent='';
+      if(field===fields.startDate && !fields.endDate.value)fields.endDate.value=value;
+    };
+  }
   form.onsubmit=async e=>{
     e.preventDefault();
     const values=Object.fromEntries(new FormData(form));
+    if(overlapsBlockedDates(values.startDate,values.endDate)){
+      status.textContent=dateWarning;return;
+    }
     if(values.endDate+'T'+values.endTime<=values.startDate+'T'+values.startTime){
       status.textContent='종료 일시는 시작 일시보다 늦어야 합니다.';return;
     }
@@ -155,7 +172,7 @@ function openEventForm(){
       if(!response.ok || !result.ok || result.status!=='created')throw new Error(result.code);
       status.textContent='이벤트를 등록했습니다.';
       for(const control of form.querySelectorAll('input,select,textarea'))control.disabled=true;
-      query='';day='all';category='전체';onlyFav=false;
+      query='';day='all';category='전체';
       await refreshEvents();
     }catch(error){
       const messages={EVENT_EXISTS:'같은 이름과 진행자의 이벤트가 이미 있습니다.',INVALID_REQUEST:'웹 등록 기능을 준비 중입니다. 프로그램 시트에서 등록할 수 있습니다.',
@@ -174,9 +191,9 @@ function addProgramSheetLink() {
   link.textContent = '스프레드 시트 바로가기';
   $('#title').append(link);
 }
-function render(){document.body.classList.toggle('map',tab==='map');$('#title').textContent=tab==='map'?'iHKG / FIELD GUIDE':icons[tab];if(tab==='events')addProgramSheetLink();document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});document.body.classList.toggle('events-view',tab==='events');$('#floating').hidden=tab!=='events';$('#refresh-events').disabled=eventLoading;$('#mode').hidden=tab==='more';if(tab==='map')main.innerHTML=map();else if(tab==='shop')main.innerHTML=GuildShop.render();else if(tab==='more')main.innerHTML=`<section class="community-page"><span class="page-kicker">STAY CONNECTED</span><h1>More</h1><div class="community-links"><button class="community-link" disabled><span class="community-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5C8.8 5 3 9.3 3 14.7c0 3.5 2.5 6.6 6.2 8.3L8 28l6-3.7 2 .1c7.2 0 13-4.4 13-9.7S23.2 5 16 5Z" fill="currentColor" stroke="none"/><g fill="#e8e0d8" stroke="none"><circle cx="10" cy="15" r="1.4"/><circle cx="16" cy="15" r="1.4"/><circle cx="22" cy="15" r="1.4"/></g></svg></span><span><b>길드하우스 단톡방</b><small>카카오톡</small></span><span class="link-pending">링크 준비 중</span></button><button class="community-link" disabled><span class="community-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6V3H29V24H26"/><rect x="3" y="8" width="21" height="21" rx="3"/><circle cx="9" cy="14" r="2"/><path d="M4 25L10 19L14 23L18 17L24 24"/></svg></span><span><b>길드하우스 사진첩</b><small>구글포토</small></span><span class="link-pending">링크 준비 중</span></button><button class="community-link" disabled><span class="community-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="25" rx="3"/><rect x="11" y="2" width="10" height="6" rx="2" fill="#e8e0d8"/><circle cx="11" cy="15" r="2"/><path d="M8 22v-1a3 3 0 0 1 6 0v1M18 14H23M18 20H23M9 26H23"/></svg></span><span><b>숙박자 명단</b><small>구글시트</small></span><span class="link-pending">길드 내부 안내</span></button></div></section>`;else main.innerHTML=search()+(tab==='events'?`<div class="days">${eventDays().map(d=>`<button data-day="${d[0]}" class="${day===d[0]?'selected':''}"><small>${d[1]}</small><b>${d[2]}</b></button>`).join('')}</div>`:'')+`<label class="ended-toggle"><input type="checkbox" id="show-ended" ${showEnded?'checked':''}> 종료된 일정 표시</label>`+`<p class="notice">${eventState==='loading'?'프로그램을 불러오는 중…':eventState==='error'?'저장된 일정을 표시하고 있어요. 새로고침하면 최신 일정을 확인합니다.':'공유회 · 프로그램 안내 — 일정은 변경될 수 있습니다.'}${onlyFav?' · 즐겨찾기만 표시':''}</p><section id="results">${list()}</section>`;bind();if(tab==='map')GuildMap.bind();if(tab==='shop')GuildShop.bind();}
-function bind(){if($('#show-ended'))$('#show-ended').onchange=e=>{showEnded=e.target.checked;render();$('#show-ended').focus();};if($('#new-event'))$('#new-event').onclick=openEventForm;if($('#refresh-events'))$('#refresh-events').onclick=refreshEvents;document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>detail(b.dataset.open));document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>favorite(b.dataset.save));document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=b.dataset.day;render()});if($('#query')){$('#query').value=query;$('#query').oninput=e=>{query=e.target.value;$('#results').innerHTML=list();document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>detail(b.dataset.open));document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>favorite(b.dataset.save))}}if($('#category'))$('#category').onchange=e=>{category=e.target.value;render()};if($('#reset'))$('#reset').onclick=()=>{category='전체';day='all';query='';onlyFav=false;render()};if($('#plus')){$('#plus').onclick=()=>{zoom=Math.min(1.8,zoom+.2);render()};$('#minus').onclick=()=>{zoom=Math.max(.7,zoom-.2);render()};$('#home').onclick=()=>{zoom=1;render()}}if($('#savedlist')){$('#savedlist').onclick=()=>{tab='events';onlyFav=true;day='all';query='';category='전체';render()};$('#alllist').onclick=()=>{tab='events';onlyFav=false;render()}}}
-function detail(id){const event=events.find(e=>e.id===id);if(!event)return;const e=Object.fromEntries(Object.entries(event).map(([k,v])=>[k,escapeHTML(v)]));$('#detailbody').innerHTML=`<div class="details"><button class="close" style="position:static;color:inherit;float:right" aria-label="닫기">×</button>${eventSummary(e,'h2')}<button class="detail-action" id="dsave">${saved.has(id)?'♥ 즐겨찾기 해제':'♡ 즐겨찾기에 추가'}</button><button class="detail-action" id="dmap">지도에서 보기</button><p class="notice">프로그램과 일정은 변경될 수 있습니다.</p></div>`;$('#detail .close').onclick=()=>$('#detail').close();$('#dsave').onclick=()=>{favorite(id);$('#dsave').textContent=saved.has(id)?'♥ 즐겨찾기 해제':'♡ 즐겨찾기에 추가'};$('#dmap').onclick=()=>{tab='map';onlyFav=false;category='전체';day='all';query='';$('#detail').close();render()};if(!$('#detail').open)$('#detail').showModal();GuildSignup.mount(event)}
+function render(){document.body.classList.toggle('map',tab==='map');$('#title').textContent=tab==='map'?'iHKG / FIELD GUIDE':icons[tab];if(tab==='events')addProgramSheetLink();document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});document.body.classList.toggle('events-view',tab==='events');$('#floating').hidden=tab!=='events';$('#refresh-events').disabled=eventLoading;$('#mode').hidden=tab==='more';if(tab==='map')main.innerHTML=map();else if(tab==='shop')main.innerHTML=GuildShop.render();else if(tab==='more')main.innerHTML=`<section class="community-page"><span class="page-kicker">STAY CONNECTED</span><h1>More</h1><div class="community-links"><button class="community-link" disabled><span class="community-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5C8.8 5 3 9.3 3 14.7c0 3.5 2.5 6.6 6.2 8.3L8 28l6-3.7 2 .1c7.2 0 13-4.4 13-9.7S23.2 5 16 5Z" fill="currentColor" stroke="none"/><g fill="#e8e0d8" stroke="none"><circle cx="10" cy="15" r="1.4"/><circle cx="16" cy="15" r="1.4"/><circle cx="22" cy="15" r="1.4"/></g></svg></span><span><b>길드하우스 단톡방</b><small>카카오톡</small></span><span class="link-pending">링크 준비 중</span></button><button class="community-link" disabled><span class="community-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6V3H29V24H26"/><rect x="3" y="8" width="21" height="21" rx="3"/><circle cx="9" cy="14" r="2"/><path d="M4 25L10 19L14 23L18 17L24 24"/></svg></span><span><b>길드하우스 사진첩</b><small>구글포토</small></span><span class="link-pending">링크 준비 중</span></button><button class="community-link" disabled><span class="community-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="25" rx="3"/><rect x="11" y="2" width="10" height="6" rx="2" fill="#e8e0d8"/><circle cx="11" cy="15" r="2"/><path d="M8 22v-1a3 3 0 0 1 6 0v1M18 14H23M18 20H23M9 26H23"/></svg></span><span><b>숙박자 명단</b><small>구글시트</small></span><span class="link-pending">길드 내부 안내</span></button></div></section>`;else main.innerHTML=search()+(tab==='events'?`<div class="days">${eventDays().map(d=>`<button data-day="${d[0]}" class="${day===d[0]?'selected':''}"><small>${d[1]}</small><b>${d[2]}</b></button>`).join('')}</div>`:'')+`<label class="ended-toggle"><input type="checkbox" id="show-ended" ${showEnded?'checked':''}> 종료된 일정 표시</label>`+`<p class="notice">${eventState==='loading'?'프로그램을 불러오는 중…':eventState==='error'?'저장된 일정을 표시하고 있어요. 새로고침하면 최신 일정을 확인합니다.':'공유회 · 프로그램 안내 — 일정은 변경될 수 있습니다.'}</p><section id="results">${list()}</section>`;bind();if(tab==='map')GuildMap.bind();if(tab==='shop')GuildShop.bind();}
+function bind(){if($('#show-ended'))$('#show-ended').onchange=e=>{showEnded=e.target.checked;render();$('#show-ended').focus();};if($('#new-event'))$('#new-event').onclick=openEventForm;if($('#refresh-events'))$('#refresh-events').onclick=refreshEvents;document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>detail(b.dataset.open));document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=b.dataset.day;render()});if($('#query')){$('#query').value=query;$('#query').oninput=e=>{query=e.target.value;$('#results').innerHTML=list();document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>detail(b.dataset.open));}}if($('#category'))$('#category').onchange=e=>{category=e.target.value;render()};if($('#reset'))$('#reset').onclick=()=>{category='전체';day='all';query='';render()};if($('#plus')){$('#plus').onclick=()=>{zoom=Math.min(1.8,zoom+.2);render()};$('#minus').onclick=()=>{zoom=Math.max(.7,zoom-.2);render()};$('#home').onclick=()=>{zoom=1;render()}}}
+function detail(id){const event=events.find(e=>e.id===id);if(!event)return;const e=Object.fromEntries(Object.entries(event).map(([k,v])=>[k,escapeHTML(v)]));$('#detailbody').innerHTML=`<div class="details"><button class="close" style="position:static;color:inherit;float:right" aria-label="닫기">×</button>${eventSummary(e,'h2')}<p class="notice">프로그램과 일정은 변경될 수 있습니다.</p></div>`;$('#detail .close').onclick=()=>$('#detail').close();if(!$('#detail').open)$('#detail').showModal();GuildSignup.mount(event)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;query='';day='all';render()});$('#mode').onclick=()=>{tab=tab==='map'?'events':'map';render()};
 const detailDialog=$('#detail');
 function onBackdrop(event){

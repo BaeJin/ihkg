@@ -1,14 +1,18 @@
 /* Public program feed, including the user-authorized participant list. */
 const GuildEvents = (() => {
   const endpoint = 'https://docs.google.com/spreadsheets/d/1hsjCzkUuXfGeiYc5u4Gl9PJebVFk4YoYOtkpNCI-0oE/gviz/tq';
-  function parse(text) {
+  function table(text) {
     const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?\s*$/);
     if (!match) throw new Error('Invalid sheet response');
     const result = JSON.parse(match[1]);
     if (result.status !== 'ok' || !Array.isArray(result.table?.rows)) throw new Error('Sheet unavailable');
-    const labels = result.table.cols.map(c => c.label);
+    return result.table;
+  }
+  function parse(text) {
+    const data = table(text);
+    const labels = data.cols.map(c => c.label);
     if (!labels.includes('프로그램') || !labels.includes('여는 사람')) throw new Error('Sheet columns changed');
-    return result.table.rows.map(row => {
+    return data.rows.map(row => {
       const cells = row.c || [];
       const value = label => { const i=labels.indexOf(label); return String(cells[i]?.f ?? cells[i]?.v ?? '').trim(); };
       const type = value('구분'), name = value('프로그램'), host = value('여는 사람'), desc = value('비고');
@@ -26,7 +30,7 @@ const GuildEvents = (() => {
       const time = stamp(day==='pending'?'':day,clock,'시작 미정')+' ~ '+stamp(value('종료날짜'),value('종료시각'),'종료 미정');
       const participants = [...new Set(value('같이 하고 싶어요').split(/[,，\r\n]+/).map(s=>s.trim()).filter(Boolean))];
       return {id:'sheet-'+encodeURIComponent(name+'|'+host), name, camp:host || '진행자 미정',
-        participants, startClock: value('시작시각') || value('시각'),
+        cacheId: value('이벤트 ID'), participants, startClock: value('시작시각') || value('시각'),
         startAt: Date.parse(day+'T'+(value('시작시각') || value('시각'))+':00+09:00'),
         endAt: Date.parse(value('종료날짜')+'T'+value('종료시각')+':00+09:00'),
         endDay: value('종료날짜'),
@@ -34,17 +38,27 @@ const GuildEvents = (() => {
         type};
     }).filter(event => event.name);
   }
+  async function read(gid, range, query) {
+    const params = new URLSearchParams({gid, range, headers:'1', tq:query, tqx:'out:json', refresh:String(Date.now())});
+    const response = await fetch(endpoint+'?'+params, {signal:AbortSignal.timeout(15000), credentials:'omit'});
+    if (!response.ok) throw new Error('HTTP '+response.status);
+    return response.text();
+  }
   async function load() {
-    const params = new URLSearchParams({gid:'115898339', range:'A2:I', headers:'1',
-      tq:'select * where B is not null', tqx:'out:json', refresh:String(Date.now())});
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    try {
-      const response = await fetch(endpoint+'?'+params, {signal:controller.signal, credentials:'omit'});
-      if (!response.ok) throw new Error('HTTP '+response.status);
-      return parse(await response.text());
-    } finally { clearTimeout(timer); }
+    const [events, translations] = await Promise.all([
+      read('115898339','A2:J','select * where B is not null').then(parse),
+      read('1280946528','A1:E','select * where A is not null').then(table).catch(()=>null)
+    ]);
+    const cache = new Map((translations?.rows || []).map(row=>{
+      const values = row.c.map(cell=>String(cell?.v ?? '').trim());
+      return [values[0], values];
+    }));
+    for (const event of events) {
+      const match = cache.get(event.cacheId);
+      event.nameEn = match && match[1]===event.name ? match[2] || '' : '';
+      event.descEn = match && match[3]===event.desc ? match[4] || '' : '';
+    }
+    return events;
   }
   return {load, parse};
 })();
-

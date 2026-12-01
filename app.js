@@ -111,14 +111,14 @@ function compareEventStarts(a,b){
   if(aKnown && bKnown)return a.startAt-b.startAt;
   return Number(bKnown)-Number(aKnown);
 }
-function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
+function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type} ${e.nameEn || ''} ${e.descEn || ''}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
 function eventSummary(e, heading) {
   const type = e.type ? `<span translate="no">${e.type}</span>` : '프로그램';
   const byline = e.camp && e.camp !== '진행자 미정' ? `${type} - <span translate="no">${e.camp}</span>` : type;
   return `<span class="event-kind">${byline}</span>
-    <${heading} class="event-name" translate="no">${e.name}</${heading}>
+    <${heading} class="event-name" translate="no">${GuildLanguage.isEnglish && e.nameEn || e.name}</${heading}>
     <strong class="event-when">${e.time}</strong>
-    <span class="event-notes"${e.desc ? ' translate="no"' : ''}>${e.desc || '세부 내용은 추후 안내합니다.'}</span>`;
+    <span class="event-notes"${e.desc ? ' translate="no"' : ''}>${GuildLanguage.isEnglish && e.descEn || e.desc || '세부 내용은 추후 안내합니다.'}</span>`;
 }
 function row(event) {
   const e = Object.fromEntries(Object.entries(event).map(([k,v]) => [k,escapeHTML(v)]));
@@ -230,13 +230,14 @@ function promotionText(event){
   url.searchParams.set('event',decodeURIComponent(event.id));
   const host=event.camp && event.camp!=='진행자 미정' ? event.camp+"'s " : '';
   if (GuildLanguage.isEnglish) {
-    const invitation = host ? `${event.camp} invites you to ${event.name}!` : `You’re invited to ${event.name}!`;
+    const title = event.nameEn || event.name;
+    const invitation = host ? `${event.camp} invites you to ${title}!` : `You’re invited to ${title}!`;
     return `<2026 HKG Fall Guild House · ${event.type || 'Activity'}>
 
 ${GuildLanguage.translate(event.time)}
 ${invitation}
 
-${event.desc || 'Details will be announced later.'}
+${event.descEn || event.desc || 'Details will be announced later.'}
 
 Join: ${url.href}`;
   }
@@ -316,3 +317,5 @@ function updateScheduleStatus(){
 }
 setInterval(updateScheduleStatus,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateScheduleStatus();});
+
+document.getElementById('language').addEventListener('change',()=>{if(tab==='events')render();});

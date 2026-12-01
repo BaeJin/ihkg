@@ -122,7 +122,7 @@ window.GuildLanguage = (() => {
     "이번 가을 길드하우스에서만 만나보실 수 있는 HKG 한정판 키캡 굿즈에는, 2026년 Slack 리액션 TOP 20에 오른 HKG 오리지널 이모지 4종을 담았습니다.": "These limited-edition keycaps feature four original HKG emoji from our 20 most-used Slack reactions of 2026.",
     "여기에 우리 길드 대표 캐릭터 퀘스트bot-과 타코boy-, 그리고 2026 HKG 가을 길하 공식 로고까지 더해 총 7가지 HKG 오리지널 디자인 키캡!": "Questbot, Tacoboy and this fall’s Guild House logo complete the set of seven original HKG designs.",
     "1구 20개, 3구 20개 한정. 랜덤 박스로 진행되며, 타코 스토어에서 구매 가능합니다~! 🍁": "Only 20 single-key and 20 triple-key mystery boxes are available from the Taco Store. 🍁",
-    "상품 수령지 · 가을 길드하우스": "Pickup · Fall Guild House",
+    "상품 수령지 · 행사 기간에는 가을 길드하우스, 행사 이후에는 목화밀라트": "Pickup during the event: Fall Guild House. After the event: Mokhwa Millat (목화밀라트).",
     "HKG 길드원만 구매 가능합니다.": "Only HKG guild members can purchase these items.",
     "1구 키캡 키링 랜덤 박스": "Single-key keyring mystery box",
     "3구 키캡 키링 랜덤 박스": "Triple-key keyring mystery box",

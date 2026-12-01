@@ -208,7 +208,6 @@ function openEventForm(){
     }catch(error){
       const messages={EVENT_EXISTS:'같은 이름과 진행자의 이벤트가 이미 있습니다.',INVALID_REQUEST:'웹 등록 기능을 준비 중입니다. 프로그램 시트에서 등록할 수 있습니다.',
         INVALID_EVENT:'프로그램 이름, 구분, 여는 사람을 확인해주세요. 이름과 진행자에 | 문자는 사용할 수 없습니다.',INVALID_RANGE:'시작과 종료 일시를 확인해주세요.',BUSY:'잠시 후 다시 시도해주세요.'};
-      if(error.message==='INVALID_RANGE' && [...pendingBoxes].some(box=>box.checked))messages.INVALID_RANGE='미정 일정 등록을 위해 서버 업데이트가 필요합니다.';
       status.textContent=messages[error.message]||'저장 여부를 확인하지 못했습니다. 이벤트 목록을 확인한 뒤 다시 시도해주세요.';
       submit.disabled=false;
     }

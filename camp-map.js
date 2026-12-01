@@ -145,7 +145,7 @@ window.GuildMap = (() => {
     {id:'wc1',title:'화장실 1',shape:'M147 48H204V141H147Z',x:175,y:100,icon:'wc',files:[]},
     {id:'wc2',title:'화장실 2',shape:'M204 48H261V141H204Z',x:232,y:100,icon:'wc',files:[]},
     ...[4,3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
-      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp'],preview:true,description:'침실 컨테이너 1~4 공통 예상도입니다. 선반을 치우고 더블 사이즈 에어침대를 놓을 예정이에요.'})),
+      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp?v=two-beds'],preview:true,description:'침실 컨테이너 1~4 공통 예상도입니다. 3×6m 공간에 2×1.5m 더블 에어침대 두 대를 가로로 놓을 예정입니다. 머리는 창문 쪽 벽에 두고 발치에는 약 1m를 남깁니다.'})),
     {id:'lounge',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
     {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-inside-dec.webp'],preview:true,description:'인조잔디를 깐 캠핑 존 배치 예상도와 천장 전구를 단 텐트 내부 예상도입니다.'}
   ];

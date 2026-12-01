@@ -147,7 +147,7 @@ window.GuildMap = (() => {
     ...[4,3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
       shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp?v=two-beds'],preview:true,description:'침실 컨테이너 1~4 공통 예상도입니다. 3×6m 공간에 2×1.5m 더블 에어침대 두 대를 가로로 놓을 예정입니다. 머리는 창문 쪽 벽에 두고 발치에는 약 1m를 남깁니다.'})),
     {id:'lounge',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
-    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-inside-dec.webp'],preview:true,description:'인조잔디를 깐 캠핑 존 배치 예상도와 천장 전구를 단 텐트 내부 예상도입니다.'}
+    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-interior-reference.png'],preview:true,description:'첫 번째 이미지는 인조잔디와 텐트 배치 예상도입니다. 두 번째는 에어침대를 놓은 텐트 내부 참고 사진입니다.'}
   ];
   function insideIcon(id){
     const icons={
@@ -194,10 +194,19 @@ window.GuildMap = (() => {
       description.textContent=p.description || (p.files.length?(p.preview?'현장 사진에 인조잔디와 배치 드로잉을 더한 예상도입니다.':'현장 사진을 바탕으로 정리한 이미지입니다.'):'아직 등록된 사진이 없습니다.');
       for(const file of p.files){
         const image=document.createElement('img');
-        image.alt=file==='tent-inside-dec.webp'?'에어텐트 내부 예상도':p.title+(p.preview?' 배치 예상도':' 사진');
+        image.alt=file==='tent-interior-reference.png'?'에어침대를 놓은 텐트 내부 참고 사진':p.title+(p.preview?' 배치 예상도':' 사진');
         image.src=new URL('media/'+file,scriptBase);
         image.onerror=()=>{if(image.isConnected)description.textContent='사진을 불러오지 못했습니다.';};
-        target.append(image);
+        if(file==='tent-interior-reference.png'){
+          target.append(image);
+        }else{
+          const figure=document.createElement('figure');
+          figure.className='reconstructed-photo';
+          const caption=document.createElement('figcaption');
+          caption.textContent='실제 이미지를 바탕으로 AI로 재구성했습니다';
+          figure.append(image,caption);
+          target.append(figure);
+        }
       }
     }
     d.querySelectorAll('[data-inside]').forEach(b=>{b.onclick=()=>select(b.dataset.inside);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(b.dataset.inside);}};});

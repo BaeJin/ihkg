@@ -402,6 +402,16 @@ window.GuildMap = (() => {
 
   }
 
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Enter' || event.defaultPrevented || event.repeat || event.isComposing ||
+       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
+    if(!document.body.classList.contains('map') || document.querySelector('dialog[open]'))return;
+    const target=event.target;
+    if(!target.matches('body,html,main,.abstract-map,[data-tab="map"][aria-current="page"]'))return;
+    event.preventDefault();
+    openCamp('main');
+  });
+
   function bind(){
     document.querySelectorAll('[data-camp]').forEach(b=>{b.onclick=()=>openCamp(b.dataset.camp);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCamp(b.dataset.camp);}};});
     document.querySelectorAll('[data-arrival]').forEach(b=>b.onclick=()=>arrival());

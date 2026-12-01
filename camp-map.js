@@ -63,10 +63,10 @@ window.GuildMap = (() => {
     return `<svg viewBox="-26 0 650 850" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
       
       <defs><g id="wild-tree" fill="none" stroke="#7a8976" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 5C-20 9-24-7-15-14C-18-24-6-29 0-24C8-30 21-22 17-13C27-5 19 9 5 5" fill="#a6b19b" fill-opacity=".22"/><path d="M0-17V19M0 0L-9-9M0-3L9-12M-5 19H5"/></g></defs>
-      <g class="map-roads" transform="rotate(180 300 425)" fill="none" stroke="#bcb3a7" stroke-width="2" stroke-linejoin="miter">
-        <path d="M57 185Q57 155 87 155H543V730H87Q57 730 57 704Z"/>
-        <path d="M300 155V730M543 155H585M543 730H585"/>
-        <path class="entry-route" d="M300 155H585M543 155V730M300 730H585" stroke-width="8"/>
+      <g class="map-roads" fill="none" stroke="#bcb3a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="57" y="120" width="486" height="575" rx="28"/>
+        <path d="M300 120V695M15 120H300M15 695H300"/>
+        <path class="entry-route" d="M15 82V734" stroke="#b98767" stroke-width="5"/>
       </g>
       <g transform="translate(198 716) scale(.55)" color="#82796a" aria-hidden="true" pointer-events="none">${pictogram('caravan')}</g>
       <g class="garden-art" fill="none" stroke="#82796a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
@@ -95,12 +95,12 @@ window.GuildMap = (() => {
         <g class="zone-marker" data-camp="upper-entry" role="button" tabindex="0" aria-label="킨텍스/한강 방면 입구 사진">
           <rect x="0" y="674" width="67" height="66" fill="transparent"/>
           <circle cx="15" cy="695" r="6" stroke="#fff4e0" stroke-width="2"/>
-          <text x="10" y="722" text-anchor="start">ENTRY</text>
+          <text x="26" y="718" text-anchor="start">ENTRY</text>
         </g>
         <g class="zone-marker" data-camp="lower-entry" role="button" tabindex="0" aria-label="대화역 방면 오르막 입구 사진">
           <rect x="0" y="79" width="67" height="66" fill="transparent"/>
           <circle cx="15" cy="120" r="6" stroke="#fff4e0" stroke-width="2"/>
-          <text x="10" y="107" text-anchor="start">ENTRY</text>
+          <text x="26" y="108" text-anchor="start">ENTRY</text>
         </g>
       </g>
       ${camps.filter(p=>p.id!=='free').map(marker).join('')}
@@ -114,13 +114,13 @@ window.GuildMap = (() => {
       </g>
       <g class="entry-directions" pointer-events="none">
         <g fill="none" stroke="#a35334" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M585 213H618m-8-6 8 6-8 6"/>
-          <path d="M6 695H-7Q-13 695-13 701V734m-6-8 6 8 6-8"/>
-          <path d="M6 120H-7Q-13 120-13 114V81m-6 8 6-8 6 8"/>
+          <path d="M585 213Q601 211 616 213M607 205Q611 211 617 213Q611 215 607 221"/>
+          <path d="M15 710V734M7 724Q13 729 15 735Q17 729 23 724"/>
+          <path d="M15 104V82M7 92Q13 87 15 81Q17 87 23 92"/>
         </g>
-        <g fill="#783f2a" font-family="system-ui,sans-serif" font-size="17" font-weight="650" stroke="#e8e0d8" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+        <g fill="#783f2a" font-family="EntryHand, cursive" font-size="26" stroke="#e8e0d8" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
           <text x="619" y="164" text-anchor="end">주차장<tspan x="619" dy="20">(도보, 짧은 길)</tspan></text>
-          <text x="-16" y="758" text-anchor="start">킨텍스/한강 방면</text>
+          <text x="-12" y="766" text-anchor="start">킨텍스/한강 방면</text>
           <text x="-16" y="65" text-anchor="start">대화역 방면</text>
         </g>
       </g>

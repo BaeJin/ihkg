@@ -222,6 +222,7 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 
 .walking-map{max-height:310px;background:#22342e}
 .walking-map .route-active,.walking-map .route-outline,.walking-map .route-pin,.walking-map .route-label{vector-effect:non-scaling-stroke}
+@font-face{font-family:EntryHand;src:url('media/entry-handwriting.ttf') format('truetype');font-display:swap}
 .walking-map{--walking-route-color:#52ffda}
 .walking-map .route-active{stroke:var(--walking-route-color);stroke-width:3}
 .route-walker{color:var(--walking-route-color);filter:drop-shadow(0 1px 1px #14392f)}

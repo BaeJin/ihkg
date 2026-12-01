@@ -36,7 +36,7 @@ body.map main,.camp-viewport{background:#eee4d0}
 .zone-en{font-family:ui-monospace,SFMono-Regular,monospace;font-size:15px;letter-spacing:1.7px;fill:#6f5939;font-weight:600}
 .zone-ko{font-family:system-ui,sans-serif;font-size:16px;fill:#917c5c;font-weight:400}
 .zone-marker:hover .zone-en,.zone-marker:focus .zone-en{fill:#b45e28}
-.zone-marker:hover rect,.zone-marker:focus rect{fill:#b78d3715;stroke:#b78d37;stroke-width:1}
+.zone-marker:hover rect[fill="transparent"],.zone-marker:focus rect[fill="transparent"]{fill:#b78d3715;stroke:#b78d37;stroke-width:1}
 .abstract-guide .parking-simple a{min-height:33px;padding:5px 2px;font-size:11px}
 .abstract-guide .map-scroll-note{font-size:9px;margin:1px 10px 6px}
 @media(max-height:700px){.abstract-guide .field-heading h1{font-size:22px}.abstract-guide .field-heading .eyebrow{font-size:8px}.abstract-guide{padding-top:66px;padding-bottom:94px}.abstract-guide .field-heading h1 span{display:none}}
@@ -62,7 +62,7 @@ body.map #title,.field-heading h1{color:#655f56}
 .field-heading .eyebrow,.map-scroll-note{color:#93897c}
 .zone-en{fill:#686258;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:500;letter-spacing:.7px}
 .zone-symbol{fill:#82796a}
-.zone-marker rect,.zone-marker:hover rect,.zone-marker:focus rect{stroke:none;fill:transparent}
+.zone-marker rect[fill="transparent"],.zone-marker:hover rect[fill="transparent"],.zone-marker:focus rect[fill="transparent"]{stroke:none;fill:transparent}
 .zone-marker:hover .zone-en,.zone-marker:focus .zone-en{fill:#a27c3f}
 .zone-marker:focus-visible{outline:1px solid #a27c3f;outline-offset:4px}
 .parking-simple{border-color:#bcb3a766}.parking-simple a{color:#776f61;border-color:#bcb3a755}.parking-simple small{color:#928777}

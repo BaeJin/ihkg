@@ -91,16 +91,16 @@ window.GuildMap = (() => {
       ${grove([349,423,497],[480,556,632])}
       ${grove([167,248],[480,556,632])}
       ${grove([105,180,255],[307,392])}
-      <g fill="#ad4a29" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="1.5">
+      <g>
         <g class="zone-marker" data-camp="upper-entry" role="button" tabindex="0" aria-label="킨텍스/한강 방면 입구 사진">
           <rect x="29" y="674" width="68" height="66" fill="transparent"/>
           <rect x="41" y="692.5" width="44" height="5" rx="1" fill="#efb48a" stroke="#ad4a29" stroke-width="2.4"/>
-          <text x="63" y="718" text-anchor="middle">ENTRY</text>
+          <text class="facility-caption entry-caption" x="63" y="718" text-anchor="middle">ENTRY</text>
         </g>
         <g class="zone-marker" data-camp="lower-entry" role="button" tabindex="0" aria-label="대화역 방면 오르막 입구 사진">
           <rect x="29" y="79" width="68" height="66" fill="transparent"/>
           <rect x="41" y="117.5" width="44" height="5" rx="1" fill="#efb48a" stroke="#ad4a29" stroke-width="2.4"/>
-          <text x="63" y="108" text-anchor="middle">ENTRY</text>
+          <text class="facility-caption entry-caption" x="63" y="108" text-anchor="middle">ENTRY</text>
         </g>
       </g>
       ${camps.filter(p=>p.id!=='free').map(marker).join('')}
@@ -110,7 +110,7 @@ window.GuildMap = (() => {
           <path d="${bridgeDeck}" fill="#efb48a"/>
           <path d="M-22 5V-8M-11 1V-13M0 0V-15M11 1V-13M22 5V-8M-22-6Q0-19 22-6"/>
         </g>
-        <text x="0" y="31" text-anchor="middle" fill="#ad4a29" font-weight="bold" font-family="monospace" font-size="13" letter-spacing="1.5">ENTRY</text>
+        <text class="facility-caption entry-caption" x="0" y="31" text-anchor="middle">ENTRY</text>
       </g>
       <g class="map-leaves" aria-hidden="true" pointer-events="none">
         ${[[35,19,-7,.33],[185,24,-19,.40],[340,20,-3,.30],[470,23,-13,.36]].map(([x,seconds,delay,scale],i)=>

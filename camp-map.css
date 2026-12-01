@@ -334,3 +334,5 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 .map-shortcuts .offsite-parking span{font-size:12px;letter-spacing:0;color:#62594c}
 .community-page a.community-link .link-pending{background:#425940;color:#fff9ee;border-radius:22px;padding:8px 14px;font-weight:650}
 .community-page a.community-link .community-icon{color:#425940}
+
+.entry-caption{fill:#ad4a29;font-size:13px;font-weight:650}

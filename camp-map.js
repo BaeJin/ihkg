@@ -305,7 +305,7 @@ window.GuildMap = (() => {
       const meters=distances[walk];
       d.querySelector('.lot-address').innerHTML=`<div><small>선택한 주차장 주소</small><strong>${p.address}</strong></div>${naverIcon(p.name,p.name,p.url)}`;
       const cautions=walk===0
-        ? ['근처에 민가가 있으니 조용히 지나가 주세요.','좁은 다리를 건너야 합니다.']
+        ? ['근처에 민가가 있으니 <u>조용히 통과</u>해 주세요.','길드하우스 입구의 좁은 다리를 건너야 합니다.']
         : ['길가에서 개가 짖을 수 있으니 놀라지 마세요.'];
       d.querySelector('.route-result').innerHTML=`<section class="walk-cautions"><h3>주의사항</h3><ul><li>농로입니다. 야간에는 불빛이 없으니 조심하세요.</li>${cautions.map(text=>`<li>${text}</li>`).join('')}</ul></section><div class="route-summary"><strong>${p.name} → ${path.label}</strong><b>약 ${meters} m</b></div>
         <div class="map-zoom-controls" role="group" aria-label="지도 배율">

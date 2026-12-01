@@ -263,7 +263,7 @@ window.GuildMap = (() => {
       {label:'짧은 길',meters:200,points:[[1171,714],[1349,470],[1009,231],[996,248],[966,227],[950,216]]},
       {label:'돌아가는 길',meters:550,points:[[1150,726],[986,965],[597,1046],[521,899],[275,835],[139,448],[547,63],[608,115]]}
     ];
-    const formGroup=(name,title,labels)=>`<fieldset><legend>${title}</legend><div class="route-options">${labels.map((text,i)=>
+    const formGroup=(name,title,labels)=>`<fieldset class="arrival-${name}"><legend>${title}</legend><div class="route-options">${labels.map((text,i)=>
       `<label><input type="radio" name="${name}" value="${i}" ${i===0?'checked':''}><span>${text}</span></label>`
     ).join('')}</div></fieldset>`;
     const d=modal(`<div class="camp-sheet-title arrival-title"><h2>오시는 길</h2></div>
@@ -271,9 +271,9 @@ window.GuildMap = (() => {
         <h3 id="venue-address-title">길드하우스 주소</h3>
         <div class="arrival-address"><div><strong>경기도 고양시 일산서구 송포로118번길 170-107</strong><small>지번 · 대화동 1667-4</small></div>${naverIcon(address,'길드하우스 주소')}</div>
       </section>
-      <div class="walking-guide">${formGroup('lot','주차장',parking.map(p=>p.name))}
+      <div class="walking-guide">${formGroup('lot','주차장 안내',parking.map(p=>p.name))}
       <div class="lot-address parking-location-row" aria-live="polite"></div>
-      ${formGroup('walk','주차장에서 오는 길',paths.map(p=>p.label))}
+      ${formGroup('walk','주차장에서 오는 길(도보만 가능)',paths.map(p=>p.label))}
       <div class="route-result" aria-live="polite"></div></div>`);
     const draw=()=>{
       const lot=Number(d.querySelector('input[name=lot]:checked').value);

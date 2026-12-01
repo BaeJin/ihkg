@@ -147,7 +147,7 @@ window.GuildLanguage = (() => {
     "길드 이모지와 캐릭터를 담은 한정 키링. 1구 10타코 · 3구 20타코": "Limited-edition keyrings featuring guild emoji and characters. Single: 10 tacos · Triple: 20 tacos",
     "액티비티": "Activity",
     "공유회": "Sharing session",
-    "기여활동": "Contribution",
+    "기여활동": "Chore",
     "비고 (선택)": "Notes (optional)",
     "등록하기": "Create event",
     "등록 중…": "Saving…",

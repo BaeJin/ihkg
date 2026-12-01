@@ -8,3 +8,16 @@ body:has(.guild-shop) main{background:#f5f1e9}.guild-shop{padding:20px 22px 24px
 .shop-product-photo{position:relative;margin:0}
 .shop-product-photo figcaption{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 6px;border-radius:4px;background:rgba(37,30,25,.78);color:white;font-size:11px;line-height:1.4;text-align:right;word-break:keep-all}
 .shop-buy{display:inline-flex;align-items:center;min-height:44px;color:#674e39;font-size:14px;font-weight:650;text-underline-offset:3px}
+
+.shop-collection-title h1{font-size:clamp(22px,4vw,28px);line-height:1.35;word-break:keep-all;text-wrap:balance}
+.shop-collection-title p{margin:6px 0}
+.shop-collection-title strong{font-size:12px}
+.shop-product-photo{aspect-ratio:1.75;background:#e8dfd4}
+.shop-keyring-photo{height:100%;object-fit:contain}
+.shop-buy{cursor:pointer}
+.shop-collection-story{border-top:1px solid #d9cdbb;margin:24px 0 0;padding-top:8px;font-size:14px;line-height:1.75;word-break:keep-all}
+@media(min-width:800px){
+  #app:has(.guild-shop){max-width:820px}
+  .guild-shop{padding-inline:28px}
+  .shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

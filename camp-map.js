@@ -61,7 +61,7 @@ window.GuildMap = (() => {
         ${trees}</g>`;
     }
     const bridgeDeck = 'M-22 7Q0-4 22 7L22 12Q0 2-22 12Z';
-    return `<svg viewBox="-26 70 650 780" preserveAspectRatio="xMidYMin meet" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
+    return `<svg viewBox="-3 72 606 694" preserveAspectRatio="xMidYMid meet" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
       
       <defs><g id="wild-tree" fill="none" stroke="#7a8976" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 5C-20 9-24-7-15-14C-18-24-6-29 0-24C8-30 21-22 17-13C27-5 19 9 5 5" fill="#a6b19b" fill-opacity=".22"/><path d="M0-17V19M0 0L-9-9M0-3L9-12M-5 19H5"/></g></defs>
       <g class="map-roads" fill="none" stroke="#afafaf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

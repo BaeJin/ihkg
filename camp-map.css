@@ -330,3 +330,7 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
     100%{transform:rotate(76deg) scaleX(1)}
   }
 }
+.map-shortcuts .offsite-parking{min-width:76px;gap:3px}
+.map-shortcuts .offsite-parking span{font-size:12px;letter-spacing:0;color:#62594c}
+.community-page a.community-link .link-pending{background:#425940;color:#fff9ee;border-radius:22px;padding:8px 14px;font-weight:650}
+.community-page a.community-link .community-icon{color:#425940}

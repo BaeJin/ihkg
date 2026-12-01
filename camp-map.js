@@ -66,7 +66,7 @@ window.GuildMap = (() => {
       <defs><g id="wild-tree" fill="none" stroke="#7a8976" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 5C-20 9-24-7-15-14C-18-24-6-29 0-24C8-30 21-22 17-13C27-5 19 9 5 5" fill="#a6b19b" fill-opacity=".22"/><path d="M0-17V19M0 0L-9-9M0-3L9-12M-5 19H5"/></g></defs>
       <g class="map-roads" fill="none" stroke="#afafaf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="57" y="120" width="486" height="575" rx="28"/>
-        <path d="M300 120V695M57 120H85M57 695H85"/>
+        <path d="M300 120V695"/>
       </g>
       <g transform="translate(198 716) scale(.55)" color="#82796a" aria-hidden="true" pointer-events="none">${pictogram('caravan')}</g>
       <g class="garden-art" fill="none" stroke="#82796a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
@@ -93,14 +93,14 @@ window.GuildMap = (() => {
       ${grove([105,180,255],[307,392])}
       <g fill="#ad4a29" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="1.5">
         <g class="zone-marker" data-camp="upper-entry" role="button" tabindex="0" aria-label="킨텍스/한강 방면 입구 사진">
-          <rect x="0" y="674" width="67" height="66" fill="transparent"/>
-          <path transform="translate(36 688)" d="${bridgeDeck}" fill="#efb48a" stroke="#ad4a29" stroke-width="2.4" stroke-linejoin="round"/>
-          <text x="26" y="718" text-anchor="start">ENTRY</text>
+          <rect x="29" y="674" width="68" height="66" fill="transparent"/>
+          <rect x="41" y="692.5" width="44" height="5" rx="1" fill="#efb48a" stroke="#ad4a29" stroke-width="2.4"/>
+          <text x="63" y="718" text-anchor="middle">ENTRY</text>
         </g>
         <g class="zone-marker" data-camp="lower-entry" role="button" tabindex="0" aria-label="대화역 방면 오르막 입구 사진">
-          <rect x="0" y="79" width="67" height="66" fill="transparent"/>
-          <path transform="translate(36 113)" d="${bridgeDeck}" fill="#efb48a" stroke="#ad4a29" stroke-width="2.4" stroke-linejoin="round"/>
-          <text x="26" y="108" text-anchor="start">ENTRY</text>
+          <rect x="29" y="79" width="68" height="66" fill="transparent"/>
+          <rect x="41" y="117.5" width="44" height="5" rx="1" fill="#efb48a" stroke="#ad4a29" stroke-width="2.4"/>
+          <text x="63" y="108" text-anchor="middle">ENTRY</text>
         </g>
       </g>
       ${camps.filter(p=>p.id!=='free').map(marker).join('')}

@@ -113,7 +113,7 @@ function compareEventStarts(a,b){
 }
 function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type} ${e.nameEn || ''} ${e.descEn || ''}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
 function eventSummary(e, heading) {
-  const type = e.type ? `<span translate="no">${e.type}</span>` : '프로그램';
+  const type = e.type ? `<span>${e.type}</span>` : '프로그램';
   const byline = e.camp && e.camp !== '진행자 미정' ? `${type} - <span translate="no">${e.camp}</span>` : type;
   return `<span class="event-kind">${byline}</span>
     <${heading} class="event-name" translate="no">${GuildLanguage.isEnglish && e.nameEn || e.name}</${heading}>
@@ -232,7 +232,7 @@ function promotionText(event){
   if (GuildLanguage.isEnglish) {
     const title = event.nameEn || event.name;
     const invitation = host ? `${event.camp} invites you to ${title}!` : `You’re invited to ${title}!`;
-    return `<2026 HKG Fall Guild House · ${event.type || 'Activity'}>
+    return `<2026 HKG Fall Guild House · ${GuildLanguage.translate(event.type || '액티비티')}>
 
 ${GuildLanguage.translate(event.time)}
 ${invitation}

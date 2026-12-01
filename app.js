@@ -120,8 +120,11 @@ function openEventForm(){
     <label>여는 사람<input name="host" maxlength="40" required></label>
     <label>구분<select name="type" required><option>액티비티</option><option>공유회</option><option>기여활동</option></select></label>
     <small id="date-limit">행사 기간인 2026년 12월 4일~6일 중 선택해주세요.</small>
-    <div class="event-period"><label>시작날짜<input type="date" min="2026-12-04" max="2026-12-06" aria-describedby="date-limit" name="startDate" required></label><label>시작시각<input type="time" name="startTime" required></label>
-    <label>종료날짜<input type="date" min="2026-12-04" max="2026-12-06" aria-describedby="date-limit" name="endDate" required></label><label>종료시각<input type="time" name="endTime" required></label></div>
+    <div class="event-period">${[['startDate','시작날짜'],['startTime','시작시각'],['endDate','종료날짜'],['endTime','종료시각']].map(([name,label])=>{
+      const date=name.endsWith('Date');
+      return `<div><label>${label}<input type="${date?'date':'time'}" name="${name}" ${date?'min="2026-12-04" max="2026-12-06" aria-describedby="date-limit"':''} required></label>
+        <label class="pending-choice"><input type="checkbox" data-pending="${name}" aria-label="${label} 미정">미정</label></div>`;
+    }).join('')}</div>
     <label>비고 (선택)<textarea name="note" maxlength="800" rows="2"></textarea></label>
     <p role="status"></p><div><button type="button" class="detail-action">닫기</button> <button type="submit" class="detail-action">등록하기</button></div></form>`;
   const form=body.querySelector('form'), fields=form.elements, status=form.querySelector('[role=status]');
@@ -149,7 +152,12 @@ function openEventForm(){
   fields.endDate.value=fields.startDate.value;
   fields.startTime.value=today<min?'00:00':parts.hour+':'+parts.minute;
   fields.endTime.value=fields.startTime.value;
+  const pendingBoxes=form.querySelectorAll('[data-pending]');
+  for(const box of pendingBoxes){
+    box.onchange=()=>{fields[box.dataset.pending].disabled=box.checked;};
+  }
   fields.startDate.onchange=()=>{
+    if(fields.endDate.disabled)return;
     if(!fields.endDate.value || fields.endDate.value<fields.startDate.value)
       fields.endDate.value=fields.startDate.value;
   };
@@ -157,14 +165,17 @@ function openEventForm(){
   for(const [field,other] of [[fields.startTime,fields.endTime],[fields.endTime,fields.startTime]]){
     field.onchange=()=>{
       if(!field.value)return;
-      if(!timeChosen || !other.value)other.value=field.value;
+      if(!other.disabled && (!timeChosen || !other.value))other.value=field.value;
       timeChosen=true;
     };
   }
   form.onsubmit=async e=>{
     e.preventDefault();
     const values=Object.fromEntries(new FormData(form));
-    if(values.endDate+'T'+values.endTime<=values.startDate+'T'+values.startTime){
+    for(const box of pendingBoxes)if(box.checked)values[box.dataset.pending]=null;
+    const {startDate,endDate,startTime,endTime}=values;
+    if(startDate && endDate && (endDate<startDate ||
+       (endDate===startDate && startTime && endTime && endTime<=startTime))){
       status.textContent='종료 일시는 시작 일시보다 늦어야 합니다.';return;
     }
     if(submit.disabled)return;
@@ -181,6 +192,7 @@ function openEventForm(){
     }catch(error){
       const messages={EVENT_EXISTS:'같은 이름과 진행자의 이벤트가 이미 있습니다.',INVALID_REQUEST:'웹 등록 기능을 준비 중입니다. 프로그램 시트에서 등록할 수 있습니다.',
         INVALID_EVENT:'프로그램 이름, 구분, 여는 사람을 확인해주세요. 이름과 진행자에 | 문자는 사용할 수 없습니다.',INVALID_RANGE:'시작과 종료 일시를 확인해주세요.',BUSY:'잠시 후 다시 시도해주세요.'};
+      if(error.message==='INVALID_RANGE' && [...pendingBoxes].some(box=>box.checked))messages.INVALID_RANGE='미정 일정 등록을 위해 서버 업데이트가 필요합니다.';
       status.textContent=messages[error.message]||'저장 여부를 확인하지 못했습니다. 이벤트 목록을 확인한 뒤 다시 시도해주세요.';
       submit.disabled=false;
     }

@@ -25,3 +25,5 @@
 #refresh-events:disabled{opacity:.55}
 .event-card.is-live{background:#edf5e8;box-shadow:inset 4px 0 #587849}
 .event-live-label{display:inline-block;background:#385b35;color:#fff;border-radius:20px;padding:3px 9px;margin-bottom:8px;font-size:12px;font-weight:700}
+
+.event-period .pending-choice{display:flex;align-items:center;gap:6px;width:fit-content;padding:4px 0;font-weight:400}.pending-choice input[type=checkbox]{width:16px;height:16px;margin:0}.event-period input:disabled{opacity:.5}

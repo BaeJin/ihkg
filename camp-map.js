@@ -112,6 +112,14 @@ window.GuildMap = (() => {
         </g>
         <text x="0" y="31" text-anchor="middle" fill="#ad4a29" font-weight="bold" font-family="monospace" font-size="13" letter-spacing="1.5">ENTRY</text>
       </g>
+      <g class="map-leaves" aria-hidden="true" pointer-events="none">
+        ${[[35,19,-7,.30],[185,24,-19,.36],[340,20,-3,.27],[470,23,-13,.33]].map(([x,seconds,delay,scale],i)=>
+          `<g transform="translate(${x} 76)" color="${i%2?'#a3583e':'#b48141'}">
+            <g class="map-leaf-fall" style="--fall:${seconds}s;--offset:${delay}s"><g transform="scale(${scale})">
+              <g class="map-leaf-turn"><use href="guildhouse-logo.svg#leaf"/></g>
+            </g></g>
+          </g>`).join('')}
+      </g>
     </svg>`;
   }
   function parkingLinks(){return `<div class="parking-simple location-parking">${parking.map((p,i)=>`<a href="${p.url||naver(p.name)}" target="_blank" rel="noopener"><span>주차 위치 ${i?'B':'A'} <small>(${p.name})</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div>`;}

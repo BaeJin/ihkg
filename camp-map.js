@@ -113,7 +113,7 @@ window.GuildMap = (() => {
         <text x="0" y="31" text-anchor="middle" fill="#ad4a29" font-weight="bold" font-family="monospace" font-size="13" letter-spacing="1.5">ENTRY</text>
       </g>
       <g class="map-leaves" aria-hidden="true" pointer-events="none">
-        ${[[35,19,-7,.30],[185,24,-19,.36],[340,20,-3,.27],[470,23,-13,.33]].map(([x,seconds,delay,scale],i)=>
+        ${[[35,19,-7,.33],[185,24,-19,.40],[340,20,-3,.30],[470,23,-13,.36]].map(([x,seconds,delay,scale],i)=>
           `<g transform="translate(${x} 76)" color="${i%2?'#a3583e':'#b48141'}">
             <g class="map-leaf-fall" style="--fall:${seconds}s;--offset:${delay}s"><g transform="scale(${scale})">
               <g class="map-leaf-turn"><use href="guildhouse-logo.svg#leaf"/></g>

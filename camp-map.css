@@ -197,6 +197,7 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 .guide-places{margin-top:0;padding-top:0}
 .guide-places p{margin:4px 0 0;font-size:12px;line-height:1.6}
 
+
 .walking-guide{margin:0 20px;color:#514c40}
 .walking-guide fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
 .walking-guide legend{padding:0;margin-bottom:5px;font-size:12px;font-weight:650}
@@ -221,7 +222,13 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 
 .walking-map{max-height:310px;background:#22342e}
 .walking-map .route-active,.walking-map .route-outline,.walking-map .route-pin,.walking-map .route-label{vector-effect:non-scaling-stroke}
-.walking-map .route-active{stroke:#52ffda;stroke-width:3}
+.walking-map{--walking-route-color:#52ffda}
+.walking-map .route-active{stroke:var(--walking-route-color);stroke-width:3}
+.route-walker{color:var(--walking-route-color);filter:drop-shadow(0 1px 1px #14392f)}
+.walker-swing{transform:rotate(-28deg);animation:route-stride .6s ease-in-out infinite alternate}
+.walker-opposite{transform:rotate(28deg);animation-direction:alternate-reverse}
+@keyframes route-stride{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@media(prefers-reduced-motion:reduce){.walker-swing{animation:none}}
 .walking-map .route-outline{stroke:#14392f;stroke-width:6}
 .walking-map .route-label{fill:#fff;stroke:#14392f;stroke-width:3}
 

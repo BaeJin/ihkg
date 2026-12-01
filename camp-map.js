@@ -323,6 +323,20 @@ window.GuildMap = (() => {
           ${label(775,165,'길드하우스')}
           ${label(1640,350,'대화천')}
           ${label(1250,655,'대화농업체험공원')}${label(1250,715,'주차장')}
+          <g transform="translate(1250 777) scale(2.8)" aria-hidden="true" pointer-events="none">
+            <g class="route-walker" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="2" cy="-14" r="3.8" fill="currentColor" stroke="none"/>
+              <path d="M1-7L-1 3"/>
+              <g transform="translate(1 -7)">
+                <path class="walker-swing" d="M0 0l-1 6 4 3"/>
+                <path class="walker-swing walker-opposite" d="M0 0l-1 6 4 3"/>
+              </g>
+              <g transform="translate(-1 3)">
+                <path class="walker-swing walker-opposite" d="M0 0l1 7-2 6"/>
+                <path class="walker-swing" d="M0 0l1 7-2 6"/>
+              </g>
+            </g>
+          </g>
           ${label(2050,866,'고양종합운동장','end')}${label(2050,932,'제1주차장','end')}
         </svg></div>
         <p class="aerial-credit">위성영상 © Kakao</p>

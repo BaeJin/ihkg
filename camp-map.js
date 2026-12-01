@@ -145,9 +145,9 @@ window.GuildMap = (() => {
     {id:'wc1',title:'화장실 1',shape:'M147 48H204V141H147Z',x:175,y:100,icon:'wc',files:[]},
     {id:'wc2',title:'화장실 2',shape:'M204 48H261V141H204Z',x:232,y:100,icon:'wc',files:[]},
     ...[4,3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
-      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',files:[]})),
+      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp'],preview:true,description:'침실 컨테이너 1~4 공통 예상도입니다. 선반을 치우고 더블 사이즈 에어침대를 놓을 예정이에요.'})),
     {id:'lounge',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
-    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camping-plan.webp?v=5'],preview:true}
+    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-inside-dec.webp'],preview:true,description:'인조잔디를 깐 캠핑 존 배치 예상도와 천장 전구를 단 텐트 내부 예상도입니다.'}
   ];
   function insideIcon(id){
     const icons={
@@ -185,16 +185,16 @@ window.GuildMap = (() => {
     d.querySelector('.inside-back').onclick=()=>d.close();
     function select(id){
       const p=insideSpaces.find(s=>s.id===id);
-      d.querySelectorAll('[data-inside]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inside===id)));
-      d.querySelector('.inside-detail h3').textContent=p.title;
+      d.querySelectorAll('[data-inside]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inside===id || (p.group && insideSpaces.find(s=>s.id===b.dataset.inside)?.group===p.group) || false)));
+      d.querySelector('.inside-detail h3').textContent=p.group==='sleep'?'숙소 컨테이너 1~4':p.title;
       d.querySelector('.inside-detail-heading span').textContent=String(insideSpaces.indexOf(p)+1).padStart(2,'0')+' / '+String(insideSpaces.length).padStart(2,'0');
       const target=d.querySelector('.inside-media');
       target.replaceChildren();
       const description=d.querySelector('.inside-description');
-      description.textContent=p.files.length?(p.preview?'현장 사진에 인조잔디와 배치 드로잉을 더한 예상도입니다.':'현장 사진을 바탕으로 정리한 이미지입니다.'):'아직 등록된 사진이 없습니다.';
+      description.textContent=p.description || (p.files.length?(p.preview?'현장 사진에 인조잔디와 배치 드로잉을 더한 예상도입니다.':'현장 사진을 바탕으로 정리한 이미지입니다.'):'아직 등록된 사진이 없습니다.');
       for(const file of p.files){
         const image=document.createElement('img');
-        image.alt=p.title+(p.preview?' 배치 예상도':' 사진');
+        image.alt=file==='tent-inside-dec.webp'?'에어텐트 내부 예상도':p.title+(p.preview?' 배치 예상도':' 사진');
         image.src=new URL('media/'+file,scriptBase);
         image.onerror=()=>{if(image.isConnected)description.textContent='사진을 불러오지 못했습니다.';};
         target.append(image);

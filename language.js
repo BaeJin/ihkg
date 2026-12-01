@@ -236,13 +236,16 @@ window.GuildLanguage = (() => {
   }
   const selector = document.getElementById('language');
   const key = 'ihkg-language';
-  try { selector.value = localStorage.getItem(key)==='en' ? 'en' : 'ko'; } catch {}
+  const selectedLanguage = () => selector.querySelector('input:checked').value;
+  try {
+    if (localStorage.getItem(key)==='en') selector.querySelector('[value="en"]').checked=true;
+  } catch {}
   const originals = new WeakMap();
   const attributes = ['aria-label','title','alt','placeholder'];
   function update(node, field, value, write) {
     const old = originals.get(node)?.get(field);
     const original = old && old.output===value ? old.original : value;
-    const output = selector.value==='en' ? translate(original) : original;
+    const output = selectedLanguage()==='en' ? translate(original) : original;
     if (output===value) return;
     if (!originals.has(node)) originals.set(node,new Map());
     originals.get(node).set(field,{original,output});
@@ -261,11 +264,11 @@ window.GuildLanguage = (() => {
     node.childNodes.forEach(localize);
   }
   function apply() {
-    document.documentElement.lang=selector.value;
+    document.documentElement.lang=selectedLanguage();
     localize(document.documentElement);
   }
   selector.addEventListener('change',()=>{
-    try { localStorage.setItem(key,selector.value); } catch {}
+    try { localStorage.setItem(key,selectedLanguage()); } catch {}
     apply();
   });
   apply();
@@ -275,5 +278,5 @@ window.GuildLanguage = (() => {
       else localize(record.target);
     }
   }).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
-  return {get isEnglish(){return selector.value==='en'},translate};
+  return {get isEnglish(){return selectedLanguage()==='en'},translate};
 })();

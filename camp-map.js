@@ -3,14 +3,14 @@ window.GuildMap = (() => {
   const scriptBase = new URL('.', document.currentScript.src);
   // Abstract zones preserve the source plan's left/right orientation, not scale.
   const camps = [
-    {id:'tree',en:'TREE OF LIFE',name:'진입로 · 생명의 나무',x:300,y:94,source:['tree','entrance'],symbol:'✳'},
-    {id:'fire',en:'FIRE CIRCLE',name:'캠프파이어',x:108,y:466,source:[],symbol:'♨'},
-    {id:'plunge',en:'COLD PLUNGE',name:'콜드플런지',x:214,y:466,source:[]},
-    {id:'main',en:'Center Camp HKG',name:'먹고 · 마시고 · 함께',x:178,y:628,source:['drinking','music','indoor'],symbol:'◉'},
-    {id:'free',en:'INDOOR CAMP',name:'캠핑 존',x:235,y:642,source:['sauna','house'],symbol:'△'},
-    {id:'hut',en:'CABIN 1',name:'캐빈 1',x:343,y:646,source:[],symbol:'⌂'},
-    {id:'hut2',en:'CABIN 2',name:'캐빈 2',x:415,y:646,source:[]},
-    {id:'caravan',en:'CARAVAN',name:'카라반',x:495,y:646,source:['caravan'],symbol:'🚐'},
+    {id:'tree',en:'TREE OF LIFE',name:'진입로 · 생명의 나무',x:120,y:755,source:['tree','entrance'],symbol:'✳'},
+    {id:'fire',en:'FIRE CIRCLE',name:'캠프파이어',x:492,y:384,source:[],symbol:'♨'},
+    {id:'plunge',en:'COLD PLUNGE',name:'콜드플런지',x:386,y:384,source:[]},
+    {id:'main',en:'Center Camp HKG',name:'먹고 · 마시고 · 함께',x:422,y:222,source:['drinking','music','indoor'],symbol:'◉'},
+    {id:'free',en:'INDOOR CAMP',name:'캠핑 존',x:365,y:208,source:['sauna','house'],symbol:'△'},
+    {id:'hut',en:'CABIN 1',name:'캐빈 1',x:257,y:204,source:[],symbol:'⌂'},
+    {id:'hut2',en:'CABIN 2',name:'캐빈 2',x:185,y:204,source:[]},
+    {id:'caravan',en:'CARAVAN',name:'카라반',x:105,y:204,source:['caravan'],symbol:'🚐'},
   ];
   const address='경기도 고양시 일산서구 대화동 1667-4';
   const parking=[{name:'대화농업체험공원 주차장',url:'https://naver.me/5T4pEsah',address:'경기도 고양시 일산서구 대수길 31-3',note:'공원 이용객과 함께 사용하는 주차장입니다. 요금과 개방 구역은 현장 안내를 확인해주세요.'},{name:'고양종합운동장 부설주차장',url:'https://naver.me/xFLsIsxD',address:'경기도 고양시 일산서구 중앙로 1601',note:'유료 주차장입니다. 경기·공연일에는 진입 구역과 주차 운영이 달라질 수 있습니다.'}];
@@ -41,7 +41,7 @@ window.GuildMap = (() => {
     return `<g class="camp-pictogram" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art[id]||''}</g>`;
   }
   function marker(p){
-    if(p.id==='tree')return `<g class="zone-marker tree-marker" data-camp="tree" role="button" tabindex="0" aria-label="Tree of Life details" transform="translate(480 95)"><rect x="-48" y="-44" width="96" height="96" fill="transparent"/>${pictogram('tree')}<text class="tree-caption" y="50" text-anchor="middle">tree of life</text></g>`;
+    if(p.id==='tree')return `<g class="zone-marker tree-marker" data-camp="tree" role="button" tabindex="0" aria-label="Tree of Life details" transform="translate(${p.x} ${p.y})"><rect x="-48" y="-44" width="96" height="96" fill="transparent"/>${pictogram('tree')}<text class="tree-caption" y="50" text-anchor="middle">tree of life</text></g>`;
     if(p.id==='hut'||p.id==='hut2')return `<g class="zone-marker" aria-hidden="true" pointer-events="none" transform="translate(${p.x} ${p.y}) scale(.78)">${pictogram('hut')}</g>`;
     const centerCamp=p.id==='main';
     const scale=centerCamp ? '1.51 1.76' : .78;
@@ -63,24 +63,24 @@ window.GuildMap = (() => {
     return `<svg viewBox="-26 0 650 850" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
       
       <defs><g id="wild-tree" fill="none" stroke="#7a8976" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 5C-20 9-24-7-15-14C-18-24-6-29 0-24C8-30 21-22 17-13C27-5 19 9 5 5" fill="#a6b19b" fill-opacity=".22"/><path d="M0-17V19M0 0L-9-9M0-3L9-12M-5 19H5"/></g></defs>
-      <g class="map-roads" fill="none" stroke="#bcb3a7" stroke-width="2" stroke-linejoin="miter">
+      <g class="map-roads" transform="rotate(180 300 425)" fill="none" stroke="#bcb3a7" stroke-width="2" stroke-linejoin="miter">
         <path d="M57 185Q57 155 87 155H543V730H87Q57 730 57 704Z"/>
         <path d="M300 155V730M543 155H585M543 730H585"/>
         <path class="entry-route" d="M300 155H585M543 155V730M300 730H585" stroke-width="8"/>
       </g>
-      <g transform="translate(402 134) scale(.55)" color="#82796a" aria-hidden="true" pointer-events="none">${pictogram('caravan')}</g>
+      <g transform="translate(198 716) scale(.55)" color="#82796a" aria-hidden="true" pointer-events="none">${pictogram('caravan')}</g>
       <g class="garden-art" fill="none" stroke="#82796a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-        <g transform="translate(512 190)" aria-label="비닐하우스">
+        <g transform="translate(88 470)" aria-label="비닐하우스">
           <path d="M-20 14Q0-12 20 14V181Q0 155-20 181Z" fill="#c4d3c7" fill-opacity=".38"/>
           <path d="M-20 181V190H20V181M-20 14V24M20 14V24M0 2V168" opacity=".7"/>
           <path d="M-20 52Q0 26 20 52M-20 90Q0 64 20 90M-20 128Q0 102 20 128M-20 166Q0 140 20 166"/>
         </g>
-        <g transform="translate(110 128) scale(.9)" aria-label="오리"><g class="camp-walker duck">
+        <g transform="translate(490 722) scale(.9)" aria-label="오리"><g class="camp-walker duck">
           <path d="M-24 1Q-20 7-8 4Q-2 3 0-4Q-3-17 9-18Q21-19 21-7Q22 0 16 3Q18 18 0 20Q-18 22-24 1Z" fill="#eee2bc"/>
           <path d="M21-8L30-5L21-2Z" fill="#ce9a67"/><circle cx="14" cy="-10" r="2" fill="#534d43" stroke="none"/>
           <path d="M-13 8Q-8 15 1 10M-4 21l-3 4m13-5 2 4"/>
         </g></g>
-        <g transform="translate(172 128) scale(.9)" class="zone-marker" data-camp="chicken" role="button" tabindex="0" pointer-events="all" aria-label="닭 사진"><g class="camp-walker hen"><rect x="-37" y="-37" width="74" height="74" fill="transparent" stroke="none"/>
+        <g transform="translate(428 722) scale(.9)" class="zone-marker" data-camp="chicken" role="button" tabindex="0" pointer-events="all" aria-label="닭 사진"><g class="camp-walker hen"><rect x="-37" y="-37" width="74" height="74" fill="transparent" stroke="none"/>
           <path d="M-11 2Q-20-12-24-9L-21 4L-28-1Q-24 12-14 13" fill="#beaa8c"/>
           <path d="M-15 6Q-11-1-4 0Q0-2 0-9Q0-19 11-18Q22-16 18-5Q21 6 14 14Q3 24-10 16Q-16 12-15 6Z" fill="#ece0ca"/>
           <path d="M2-17Q-2-25 4-23L7-19Q7-28 12-24L13-19Q19-24 19-18L16-15" fill="#b98479"/>
@@ -88,23 +88,23 @@ window.GuildMap = (() => {
           <path d="M-8 7Q-3 14 4 7M-3 19v6l-4 2m13-9 1 7 4 2"/>
         </g></g>
       </g>
-      ${grove([103,177,251],[218,294,370])}
-      ${grove([352,433],[218,294,370])}
-      ${grove([345,420,495],[458,543])}
+      ${grove([349,423,497],[480,556,632])}
+      ${grove([167,248],[480,556,632])}
+      ${grove([105,180,255],[307,392])}
       <g fill="#ad4a29" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="1.5">
-        <g class="zone-marker" data-camp="upper-entry" role="button" tabindex="0" aria-label="위쪽 입구 사진">
-          <rect x="532" y="109" width="67" height="66" fill="transparent"/>
-          <circle cx="585" cy="155" r="6" stroke="#fff4e0" stroke-width="2"/>
-          <text x="590" y="141" text-anchor="end">ENTRY</text>
+        <g class="zone-marker" data-camp="upper-entry" role="button" tabindex="0" aria-label="킨텍스/한강 방면 입구 사진">
+          <rect x="0" y="674" width="67" height="66" fill="transparent"/>
+          <circle cx="15" cy="695" r="6" stroke="#fff4e0" stroke-width="2"/>
+          <text x="10" y="722" text-anchor="start">ENTRY</text>
         </g>
-        <g class="zone-marker" data-camp="lower-entry" role="button" tabindex="0" aria-label="아래쪽 오르막 입구 사진">
-          <rect x="532" y="708" width="67" height="66" fill="transparent"/>
-          <circle cx="585" cy="730" r="6" stroke="#fff4e0" stroke-width="2"/>
-          <text x="590" y="754" text-anchor="end">ENTRY</text>
+        <g class="zone-marker" data-camp="lower-entry" role="button" tabindex="0" aria-label="대화역 방면 오르막 입구 사진">
+          <rect x="0" y="79" width="67" height="66" fill="transparent"/>
+          <circle cx="15" cy="120" r="6" stroke="#fff4e0" stroke-width="2"/>
+          <text x="10" y="107" text-anchor="start">ENTRY</text>
         </g>
       </g>
       ${camps.filter(p=>p.id!=='free').map(marker).join('')}
-      <g class="zone-marker" data-camp="bridge" role="button" tabindex="0" aria-label="Center Camp HKG 다리 입구 사진" transform="translate(39 634)">
+      <g class="zone-marker" data-camp="bridge" role="button" tabindex="0" aria-label="Center Camp HKG 다리 입구 사진" transform="translate(561 216)">
         <rect x="-37" y="-41" width="74" height="79" fill="transparent"/>
         <g fill="none" stroke="#ad4a29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M-22 7Q0-4 22 7L22 12Q0 2-22 12Z" fill="#efb48a"/>
@@ -114,14 +114,14 @@ window.GuildMap = (() => {
       </g>
       <g class="entry-directions" pointer-events="none">
         <g fill="none" stroke="#a35334" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 637H-18m8-6-8 6 8 6"/>
-          <path d="M594 155H607Q613 155 613 149V116m-6 8 6-8 6 8"/>
-          <path d="M594 730H607Q613 730 613 736V769m-6-8 6 8 6-8"/>
+          <path d="M585 213H618m-8-6 8 6-8 6"/>
+          <path d="M6 695H-7Q-13 695-13 701V734m-6-8 6 8 6-8"/>
+          <path d="M6 120H-7Q-13 120-13 114V81m-6 8 6-8 6 8"/>
         </g>
         <g fill="#783f2a" font-family="system-ui,sans-serif" font-size="17" font-weight="650" stroke="#e8e0d8" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
-          <text x="30" y="689" text-anchor="middle">주차장<tspan x="30" dy="20">(도보, 짧은 길)</tspan></text>
-          <text x="616" y="102" text-anchor="end">킨텍스/한강 방면</text>
-          <text x="616" y="795" text-anchor="end">대화역 방면</text>
+          <text x="619" y="164" text-anchor="end">주차장<tspan x="619" dy="20">(도보, 짧은 길)</tspan></text>
+          <text x="-16" y="758" text-anchor="start">킨텍스/한강 방면</text>
+          <text x="-16" y="65" text-anchor="start">대화역 방면</text>
         </g>
       </g>
     </svg>`;
@@ -226,8 +226,8 @@ window.GuildMap = (() => {
   }
 
   const entryPhotos={
-    'upper-entry':{title:'위쪽 입구',photo:'upper-entry-original.jpg',direction:'차량 오른쪽의 입구 바닥',x:790,y:489,arrow:'M790 501Q751 508 672 433M679 456L672 433L698 438'},
-    'lower-entry':{title:'아래쪽 오르막 입구',photo:'lower-entry.webp',direction:'오른쪽 자갈길 오르막 끝',x:602,y:438,arrow:'M744 419Q830 382 959 350M931 344L959 350L940 371'},
+    'upper-entry':{title:'킨텍스/한강 방면 입구',photo:'upper-entry-original.jpg',direction:'차량 오른쪽의 입구 바닥',x:790,y:489,arrow:'M790 501Q751 508 672 433M679 456L672 433L698 438'},
+    'lower-entry':{title:'대화역 방면 오르막 입구',photo:'lower-entry.webp',direction:'오른쪽 자갈길 오르막 끝',x:602,y:438,arrow:'M744 419Q830 382 959 350M931 344L959 350L940 371'},
     bridge:{title:'Center Camp HKG 다리 입구',photo:'center-entry.webp',direction:'흰색 천막 오른쪽 입구',x:314,y:282,arrow:'M326 294Q275 299 215 364M218 344L214 366L237 358'}
   };
   async function openCamp(id){
@@ -397,3 +397,4 @@ window.GuildMap = (() => {
   }
   return {render,bind,arrival};
 })();
+

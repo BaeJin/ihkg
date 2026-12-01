@@ -16,9 +16,3 @@ body:has(.guild-shop) main{background:#f5f1e9}.guild-shop{padding:20px 22px 24px
 .shop-keyring-photo{height:100%;object-fit:contain}
 .shop-buy{cursor:pointer}
 .shop-collection-story{border-top:1px solid #d9cdbb;margin:24px 0 0;padding-top:8px;font-size:14px;line-height:1.75;word-break:keep-all}
-@media(min-width:800px){
-  .guild-shop{padding-inline:20px}
-  .shop-products{gap:12px}
-  .shop-product-body{padding:14px}
-  .shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}
-}

@@ -11,7 +11,7 @@ const GuildEvents = (() => {
     return result.table.rows.map(row => {
       const cells = row.c || [];
       const value = label => { const i=labels.indexOf(label); return String(cells[i]?.f ?? cells[i]?.v ?? '').trim(); };
-      const type = value('구분') || '프로그램', name = value('프로그램'), host = value('여는 사람'), desc = value('비고');
+      const type = value('구분'), name = value('프로그램'), host = value('여는 사람'), desc = value('비고');
       const rawDate = value('시작날짜') || value('날짜') || value('가능한 날짜');
       const date = rawDate.match(/(\d{4})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{1,2})/);
       const day = date ? date[1]+'-'+date[2].padStart(2,'0')+'-'+date[3].padStart(2,'0') : 'pending';
@@ -30,7 +30,7 @@ const GuildEvents = (() => {
         startAt: Date.parse(day+'T'+(value('시작시각') || value('시각'))+':00+09:00'),
         endAt: Date.parse(value('종료날짜')+'T'+value('종료시각')+':00+09:00'),
         endDay: value('종료날짜'),
-        day, time:time || '일정 미정', desc:desc || '세부 내용은 추후 안내합니다.',
+        day, time:time || '일정 미정', desc,
         type};
     }).filter(event => event.name);
   }

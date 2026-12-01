@@ -27,3 +27,8 @@
 .event-live-label{display:inline-block;background:#385b35;color:#fff;border-radius:20px;padding:3px 9px;margin-bottom:8px;font-size:12px;font-weight:700}
 
 .event-period .pending-choice{display:flex;align-items:center;gap:6px;width:fit-content;padding:4px 0;font-weight:400}.pending-choice input[type=checkbox]{width:16px;height:16px;margin:0}.event-period input:disabled{opacity:.5}
+
+#language{position:absolute;z-index:5;top:max(14px,env(safe-area-inset-top));right:12px;height:36px;max-width:86px;padding:0 4px;border:1px solid #bdb4a7;border-radius:8px;background:#faf7ef;color:#514c40;font:600 13px system-ui,sans-serif}
+body:not(.map) #app>header{padding-right:104px}
+html[lang=en] .inside-space text{font-size:11px}
+html[lang=en] .route-label{font-size:42px!important}

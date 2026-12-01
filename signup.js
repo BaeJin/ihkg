@@ -39,7 +39,7 @@ const GuildSignup = (() => {
     if (!container) return;
     const participants = document.createElement('section');
     participants.className = 'signup-participants';
-    participants.innerHTML = '<h3>같이 하고 싶어요 <span class="participant-count"></span></h3><div class="participant-names"></div><p class="participant-load" role="status">현재 참여자를 확인하고 있어요…</p>';
+    participants.innerHTML = '<h3>같이 하고 싶어요 <span class="participant-count"></span></h3><div class="participant-names" translate="no"></div><p class="participant-load" role="status">현재 참여자를 확인하고 있어요…</p>';
     container.appendChild(participants);
     function showParticipants(names) {
       participants.querySelector('.participant-count').textContent = names.length+'명';
@@ -95,13 +95,13 @@ const GuildSignup = (() => {
         form.innerHTML = `<section class="signup-success" tabindex="-1" aria-labelledby="signup-success-title">
           <span class="signup-success-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-18"/></svg></span>
           <h3 id="signup-success-title"></h3>
-          <p class="signup-success-name"></p>
-          <p class="signup-success-event"></p>
+          <p class="signup-success-name" translate="no"></p>
+          <p class="signup-success-event" translate="no"></p>
           <p class="signup-success-note"></p>
           <button type="button" class="detail-action signup-confirm">확인 · 캠프에서 만나요!</button>
         </section>`;
         form.querySelector('#signup-success-title').textContent = result.status === 'duplicate' ? '이미 신청되어 있어요!' : '참여 신청 완료!';
-        form.querySelector('.signup-success-name').textContent = input.value.trim() + '님, 캠프에서 만나요!';
+        form.querySelector('.signup-success-name').textContent = GuildLanguage.isEnglish ? 'See you at camp, ' + input.value.trim() + '!' : input.value.trim() + '님, 캠프에서 만나요!';
         form.querySelector('.signup-success-event').textContent = event.name;
         form.querySelector('.signup-success-note').textContent = result.status === 'duplicate' ? '기존 신청이 확인되었습니다. 다시 신청하지 않으셔도 됩니다.' : '신청이 정상적으로 저장되었습니다.';
         form.querySelector('.signup-confirm').onclick = () => document.querySelector('#detail').close();
@@ -117,4 +117,5 @@ const GuildSignup = (() => {
   }
   return {mount, submit};
 })();
+
 

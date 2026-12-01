@@ -113,11 +113,12 @@ function compareEventStarts(a,b){
 }
 function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
 function eventSummary(e, heading) {
-  const byline = e.camp && e.camp !== '진행자 미정' ? `${e.type} - ${e.camp}` : e.type;
+  const type = e.type ? `<span translate="no">${e.type}</span>` : '프로그램';
+  const byline = e.camp && e.camp !== '진행자 미정' ? `${type} - <span translate="no">${e.camp}</span>` : type;
   return `<span class="event-kind">${byline}</span>
-    <${heading} class="event-name">${e.name}</${heading}>
+    <${heading} class="event-name" translate="no">${e.name}</${heading}>
     <strong class="event-when">${e.time}</strong>
-    <span class="event-notes">${e.desc}</span>`;
+    <span class="event-notes"${e.desc ? ' translate="no"' : ''}>${e.desc || '세부 내용은 추후 안내합니다.'}</span>`;
 }
 function row(event) {
   const e = Object.fromEntries(Object.entries(event).map(([k,v]) => [k,escapeHTML(v)]));
@@ -133,7 +134,7 @@ function openEventForm(){
     <h2>이벤트 등록</h2>
     <label>프로그램 이름<input name="name" maxlength="100" required></label>
     <label>여는 사람<input name="host" maxlength="40" required></label>
-    <label>구분<select name="type" required><option>액티비티</option><option>공유회</option><option>기여활동</option></select></label>
+    <label>구분<select name="type" required><option value="액티비티">액티비티</option><option value="공유회">공유회</option><option value="기여활동">기여활동</option></select></label>
     <small id="date-limit">행사 기간인 2026년 12월 4일~6일 중 선택해주세요.</small>
     <div class="event-period">${[['startDate','시작날짜'],['startTime','시작시각'],['endDate','종료날짜'],['endTime','종료시각']].map(([name,label])=>{
       const date=name.endsWith('Date');
@@ -228,12 +229,23 @@ function promotionText(event){
   const url=new URL(location.pathname,location.origin);
   url.searchParams.set('event',decodeURIComponent(event.id));
   const host=event.camp && event.camp!=='진행자 미정' ? event.camp+"'s " : '';
+  if (GuildLanguage.isEnglish) {
+    const invitation = host ? `${event.camp} invites you to ${event.name}!` : `You’re invited to ${event.name}!`;
+    return `<2026 HKG Fall Guild House · ${event.type || 'Activity'}>
+
+${GuildLanguage.translate(event.time)}
+${invitation}
+
+${event.desc || 'Details will be announced later.'}
+
+Join: ${url.href}`;
+  }
   return `<2026 HKG 가을 길드하우스 ${event.type || '액티비티'} 안내>
 
 ${event.time}
 ${host}[${event.name}]에 초대합니다!
 
-${event.desc}
+${event.desc || '세부 내용은 추후 안내합니다.'}
 
 참가 링크 : ${url.href}`;
 }

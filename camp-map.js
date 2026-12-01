@@ -61,7 +61,7 @@ window.GuildMap = (() => {
         ${trees}</g>`;
     }
     const bridgeDeck = 'M-22 7Q0-4 22 7L22 12Q0 2-22 12Z';
-    return `<svg viewBox="-26 0 650 850" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
+    return `<svg viewBox="-26 70 650 780" preserveAspectRatio="xMidYMin meet" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
       
       <defs><g id="wild-tree" fill="none" stroke="#7a8976" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 5C-20 9-24-7-15-14C-18-24-6-29 0-24C8-30 21-22 17-13C27-5 19 9 5 5" fill="#a6b19b" fill-opacity=".22"/><path d="M0-17V19M0 0L-9-9M0-3L9-12M-5 19H5"/></g></defs>
       <g class="map-roads" fill="none" stroke="#afafaf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -124,7 +124,7 @@ window.GuildMap = (() => {
       `<button class="offsite-parking" data-guide="${id}" aria-label="${title}" aria-haspopup="dialog" title="${title}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon}</svg><span>${label}</span></button>`
     ).join('');
   }
-  function render(){return `<section class="field-guide abstract-guide"><div class="field-heading map-heading"><h1 class="guild-wordmark"><img src="guildhouse-logo.svg" alt="2026 HKG Guild House" width="120" height="80"></h1><div class="map-shortcuts">${shortcutButtons()}</div></div><div class="abstract-map">${terrain()}</div></section>`;}
+  function render(){return `<section class="field-guide abstract-guide"><div class="field-heading map-heading"><h1 class="guild-wordmark"><img src="guildhouse-logo.svg" alt="2026 HKG Guild House" width="120" height="80"></h1></div><div class="map-shortcuts">${shortcutButtons()}</div><div class="abstract-map">${terrain()}</div></section>`;}
 
   function modal(content){
     let d=document.querySelector('#campDialog');

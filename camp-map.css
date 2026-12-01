@@ -135,7 +135,7 @@ body.map #title{display:none}
 
 /* Center the two-line uppercase wordmark independently of Location. */
 .abstract-guide .map-heading{position:relative;justify-content:center;min-height:64px;padding-left:72px;padding-right:72px}
-.abstract-guide .map-heading .map-shortcuts{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+
 .abstract-guide .field-heading h1.guild-wordmark{align-items:center;text-align:center;gap:4px}
 .abstract-guide .field-heading h1.guild-wordmark > .wordmark-top{padding-left:0;text-align:center}
 .abstract-guide .field-heading h1.guild-wordmark > .wordmark-name{justify-content:center;text-align:center;font-size:28px;letter-spacing:.5px}
@@ -191,8 +191,8 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 
 .community-icon{display:grid;place-items:center;width:34px;height:34px}.community-icon svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-.abstract-guide .map-heading{flex-direction:column;gap:6px;padding:0 12px}
-.abstract-guide .map-heading .map-shortcuts{position:static;transform:none;gap:10px}
+.abstract-guide .map-heading{padding:0 12px;min-height:0}
+.abstract-guide > .map-shortcuts{flex:none;justify-content:center;gap:10px;margin:clamp(8px,2vh,16px) 0 0}
 .map-shortcuts button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 .guide-places{margin-top:0;padding-top:0}
 .guide-places p{margin:4px 0 0;font-size:12px;line-height:1.6}

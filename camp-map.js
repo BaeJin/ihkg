@@ -311,7 +311,7 @@ window.GuildMap = (() => {
           ${label(775,165,'길드하우스')}
           ${label(1640,350,'대화천')}
           ${label(1250,655,'대화농업체험공원')}${label(1250,715,'주차장')}
-          <g transform="translate(1054 708) scale(-2.8 2.8)" aria-hidden="true" pointer-events="none">
+          <g transform="translate(885 708) scale(-2.8 2.8)" aria-hidden="true" pointer-events="none">
             <g class="route-walker" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="2" cy="-14" r="3.8" fill="currentColor" stroke="none"/>
               <path d="M1-7L-1 3"/>

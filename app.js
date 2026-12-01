@@ -111,7 +111,17 @@ function compareEventStarts(a,b){
   if(aKnown && bKnown)return a.startAt-b.startAt;
   return Number(bKnown)-Number(aKnown);
 }
-function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type} ${e.nameEn || ''} ${e.descEn || ''}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
+function filtered(){
+  const term=query.trim().normalize('NFKC').toLowerCase();
+  return events.filter(e=>{
+    if(!showEnded && eventStatus(e)==='ended')return false;
+    if(day!=='all' && e.day!==day && !(e.day<=day && day<=e.endDay))return false;
+    if(category!=='전체' && e.type!==category)return false;
+    if(!term)return true;
+    const fields=[e.name,e.nameEn,e.desc,e.descEn,e.camp,e.type,GuildLanguage.translate(e.type || '')];
+    return fields.join(' ').normalize('NFKC').toLowerCase().includes(term);
+  }).sort(compareEventStarts);
+}
 function eventSummary(e, heading) {
   const type = e.type ? `<span>${e.type}</span>` : '프로그램';
   const byline = e.camp && e.camp !== '진행자 미정' ? `${type} - <span translate="no">${e.camp}</span>` : type;

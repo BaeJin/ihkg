@@ -26,7 +26,7 @@ const GuildEvents = (() => {
       const time = stamp(day==='pending'?'':day,clock,'시작 미정')+' ~ '+stamp(value('종료날짜'),value('종료시각'),'종료 미정');
       const participants = [...new Set(value('같이 하고 싶어요').split(/[,，\r\n]+/).map(s=>s.trim()).filter(Boolean))];
       return {id:'sheet-'+encodeURIComponent(name+'|'+host), name, camp:host || '진행자 미정',
-        participants,
+        participants, startClock: value('시작시각') || value('시각'),
         startAt: Date.parse(day+'T'+(value('시작시각') || value('시각'))+':00+09:00'),
         endAt: Date.parse(value('종료날짜')+'T'+value('종료시각')+':00+09:00'),
         endDay: value('종료날짜'),

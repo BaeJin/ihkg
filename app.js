@@ -98,10 +98,18 @@ function eventStatus(e, now=Date.now()){
 $('#floating').innerHTML='<button type="button" id="new-event" aria-label="이벤트 등록" title="이벤트 등록">+</button><button type="button" id="refresh-events" aria-label="새로고침" title="새로고침">↻</button>';
 $('#filter')?.remove();
 function compareEventStarts(a,b){
+  if(a.day!==b.day){
+    if(a.day==='pending')return 1;
+    if(b.day==='pending')return -1;
+    return a.day.localeCompare(b.day);
+  }
+  if(a.day==='pending'){
+    if(!a.startClock || !b.startClock)return Number(Boolean(b.startClock))-Number(Boolean(a.startClock));
+    return a.startClock.localeCompare(b.startClock);
+  }
   const aKnown=Number.isFinite(a.startAt), bKnown=Number.isFinite(b.startAt);
   if(aKnown && bKnown)return a.startAt-b.startAt;
-  if(aKnown!==bKnown)return aKnown?-1:1;
-  return a.day.localeCompare(b.day);
+  return Number(bKnown)-Number(aKnown);
 }
 function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
 function eventSummary(e, heading) {

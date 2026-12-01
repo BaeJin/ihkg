@@ -323,18 +323,17 @@ window.GuildMap = (() => {
           ${label(775,165,'길드하우스')}
           ${label(1640,350,'대화천')}
           ${label(1250,655,'대화농업체험공원')}${label(1250,715,'주차장')}
-          <g transform="translate(1250 777) scale(2.8)" aria-hidden="true" pointer-events="none">
-            <g class="route-walker" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="2" cy="-14" r="3.8" fill="currentColor" stroke="none"/>
-              <path d="M1-7L-1 3"/>
-              <g transform="translate(1 -7)">
-                <path class="walker-swing" d="M0 0l-1 6 4 3"/>
-                <path class="walker-swing walker-opposite" d="M0 0l-1 6 4 3"/>
+          <g transform="translate(1054 708) scale(2.65)" aria-hidden="true" pointer-events="none">
+            <g class="route-walker" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(0 4)" stroke-width="4">
+                <path class="walker-swing walker-opposite" d="M0 0Q3 5 1 10H-2"/>
+                <path class="walker-swing" d="M0 0Q-1 5-3 10H-6"/>
               </g>
-              <g transform="translate(-1 3)">
-                <path class="walker-swing walker-opposite" d="M0 0l1 7-2 6"/>
-                <path class="walker-swing" d="M0 0l1 7-2 6"/>
-              </g>
+              <path d="M-4-5Q-8-2-7 4Q-4 8 3 6Q7 5 5 1L3-5Z" fill="currentColor"/>
+              <path d="M-5-2Q-9 2-12 0"/>
+              <path d="M5-10Q7-17-1-18Q-8-19-10-13L-13-10Q-13-8-10-8Q-9-3-3-3Q3-3 5-10Z" fill="currentColor"/>
+              <circle cx="-7.6" cy="-12" r="1.35" fill="#14392f" stroke="none"/>
+              <path d="M-8-7.8Q-6-6.5-4.8-8" stroke="#14392f" stroke-width="1.15"/>
             </g>
           </g>
           ${label(2050,866,'고양종합운동장','end')}${label(2050,932,'제1주차장','end')}

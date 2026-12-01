@@ -1,7 +1,7 @@
 window.GuildLanguage = (() => {
   const english = new Map(Object.entries({
     "오시는 길": "Directions",
-    "주변 놀거리": "Things to do",
+    "주변 놀거리": "Explore nearby",
     "닫기": "Close",
     "지도와 목록 전환": "Switch between map and list",
     "메인 메뉴": "Main menu",

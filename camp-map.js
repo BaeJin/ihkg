@@ -60,7 +60,7 @@ window.GuildMap = (() => {
         <rect x="${xs[0]-28}" y="${ys[0]-32}" width="${xs.at(-1)-xs[0]+56}" height="${ys.at(-1)-ys[0]+64}" fill="transparent"/>
         ${trees}</g>`;
     }
-    return `<svg viewBox="0 0 600 850" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
+    return `<svg viewBox="-26 0 650 850" class="camp-terrain" aria-label="Camp map with perimeter roads and three entrances.">
       
       <defs><g id="wild-tree" fill="none" stroke="#7a8976" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 5C-20 9-24-7-15-14C-18-24-6-29 0-24C8-30 21-22 17-13C27-5 19 9 5 5" fill="#a6b19b" fill-opacity=".22"/><path d="M0-17V19M0 0L-9-9M0-3L9-12M-5 19H5"/></g></defs>
       <g class="map-roads" fill="none" stroke="#bcb3a7" stroke-width="2" stroke-linejoin="miter">
@@ -111,6 +111,18 @@ window.GuildMap = (() => {
           <path d="M-22 5V-8M-11 1V-13M0 0V-15M11 1V-13M22 5V-8M-22-6Q0-19 22-6"/>
         </g>
         <text x="0" y="31" text-anchor="middle" fill="#ad4a29" font-weight="bold" font-family="monospace" font-size="13" letter-spacing="1.5">ENTRY</text>
+      </g>
+      <g class="entry-directions" pointer-events="none">
+        <g fill="none" stroke="#a35334" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 637H-18m8-6-8 6 8 6"/>
+          <path d="M594 155H607Q613 155 613 149V116m-6 8 6-8 6 8"/>
+          <path d="M594 730H607Q613 730 613 736V769m-6-8 6 8 6-8"/>
+        </g>
+        <g fill="#783f2a" font-family="system-ui,sans-serif" font-size="17" font-weight="650" stroke="#e8e0d8" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+          <text x="30" y="689" text-anchor="middle">주차장<tspan x="30" dy="20">(도보, 짧은 길)</tspan></text>
+          <text x="616" y="102" text-anchor="end">킨텍스/한강 방면</text>
+          <text x="616" y="795" text-anchor="end">대화역 방면</text>
+        </g>
       </g>
     </svg>`;
   }

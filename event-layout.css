@@ -29,7 +29,7 @@
 .event-period .pending-choice{display:flex;align-items:center;gap:6px;width:fit-content;padding:4px 0;font-weight:400}.pending-choice input[type=checkbox]{width:16px;height:16px;margin:0}.event-period input:disabled{opacity:.5}
 
 #language{
-  position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));right:14px;
+  position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));right:14px;
   width:46px;height:46px;padding:4px;border:0;background:transparent;perspective:180px;cursor:pointer;
 }
 .flag-coin{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .48s ease-in-out}
@@ -44,7 +44,6 @@ html[lang=en] .route-label{font-size:42px!important}
 
 body:not(.map) #app>header{padding-inline:20px 74px;background:#fffcf6;border-bottom:1px solid #ded5c6}
 body:not(.map) #title{font:600 21px/1.2 Georgia,serif;color:#53483a}
-body:not(.map) #language{top:12px;right:14px}
 .events-view #title{justify-content:flex-start;flex-wrap:wrap;gap:0 14px}
 .events-view #title a{font:500 12px/1.4 system-ui,sans-serif}
 .events-view .days button.selected{background:#eee4cf;color:#704f22;box-shadow:inset 0 -2px #a67c3c}

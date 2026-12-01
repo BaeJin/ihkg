@@ -238,10 +238,9 @@ window.GuildLanguage = (() => {
   }
   const selector = document.getElementById('language');
   const key = 'ihkg-language';
-  const selectedLanguage = () => selector.querySelector('input:checked').value;
-  try {
-    if (localStorage.getItem(key)==='en') selector.querySelector('[value="en"]').checked=true;
-  } catch {}
+  let language = 'ko';
+  const selectedLanguage = () => language;
+  try { if (localStorage.getItem(key)==='en') language='en'; } catch {}
   const originals = new WeakMap();
   const attributes = ['aria-label','title','alt','placeholder'];
   function update(node, field, value, write) {
@@ -266,10 +265,15 @@ window.GuildLanguage = (() => {
     node.childNodes.forEach(localize);
   }
   function apply() {
-    document.documentElement.lang=selectedLanguage();
+    document.documentElement.lang=language;
+    const label=language==='ko' ? '영어로 전환 · Switch to English' : 'Switch to Korean · 한국어로 전환';
+    selector.setAttribute('aria-label',label);
+    selector.title=label;
+    selector.querySelector('.language-code').textContent=language.toUpperCase();
     localize(document.documentElement);
   }
-  selector.addEventListener('change',()=>{
+  selector.addEventListener('click',()=>{
+    language=language==='ko' ? 'en' : 'ko';
     try { localStorage.setItem(key,selectedLanguage()); } catch {}
     apply();
   });

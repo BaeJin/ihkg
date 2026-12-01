@@ -327,4 +327,4 @@ function updateScheduleStatus(){
 setInterval(updateScheduleStatus,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateScheduleStatus();});
 
-document.getElementById('language').addEventListener('change',()=>{if(tab==='events')render();});
+document.getElementById('language').addEventListener('click',()=>{if(tab==='events')render();});

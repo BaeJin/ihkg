@@ -15,6 +15,7 @@ let events=[
     "name": "아기들 힐링하는 체험농장! (파릇파릇)",
     "camp": "밀라",
     "day": "2026-12-05",
+    "startAt": Date.parse("2026-12-05T10:00:00+09:00"),
     "time": "12/05(토) 10:00 ~ 종료 미정",
     "desc": "https://naver.me/xCBu6GcT",
     "type": "액티비티",
@@ -96,7 +97,13 @@ function eventStatus(e, now=Date.now()){
 // Build Events controls here so previously cached page shells can also start.
 $('#floating').innerHTML='<button type="button" id="new-event" aria-label="이벤트 등록" title="이벤트 등록">+</button><button type="button" id="refresh-events" aria-label="새로고침" title="새로고침">↻</button>';
 $('#filter')?.remove();
-function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase()))}
+function compareEventStarts(a,b){
+  const aKnown=Number.isFinite(a.startAt), bKnown=Number.isFinite(b.startAt);
+  if(aKnown && bKnown)return a.startAt-b.startAt;
+  if(aKnown!==bKnown)return aKnown?-1:1;
+  return a.day.localeCompare(b.day);
+}
+function filtered(){return events.filter(e=>(showEnded||eventStatus(e)!=='ended')&&(day==='all'||e.day===day||(e.day<=day && day<=e.endDay))&&(category==='전체'||e.type===category)&&`${e.name} ${e.camp} ${e.desc} ${e.type}`.toLowerCase().includes(query.toLowerCase())).sort(compareEventStarts)}
 function eventSummary(e, heading) {
   const byline = e.camp && e.camp !== '진행자 미정' ? `${e.type} - ${e.camp}` : e.type;
   return `<span class="event-kind">${byline}</span>

@@ -44,7 +44,21 @@ const GuildEvents = (() => {
     if (!response.ok) throw new Error('HTTP '+response.status);
     return response.text();
   }
-  async function load() {
+  let pendingRefresh;
+  function refreshTranslations() {
+    if (!pendingRefresh) {
+      pendingRefresh = fetch(window.IHKG_SIGNUP_URL, {
+        method:'POST', credentials:'omit', signal:AbortSignal.timeout(30000),
+        headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify({action:'refreshEventTranslations'})
+      }).then(response=>response.json()).then(result=>{
+        if (!result.ok || !Array.isArray(result.translations)) return [];
+        return result.translations;
+      }).catch(()=>[]).finally(()=>{pendingRefresh = null;});
+    }
+    return pendingRefresh;
+  }
+  async function load(onTranslations) {
     const [events, translations] = await Promise.all([
       read('115898339','A2:J','select * where B is not null').then(parse),
       read('1280946528','A1:E','select * where A is not null').then(table).catch(()=>null)
@@ -57,6 +71,18 @@ const GuildEvents = (() => {
       const match = cache.get(event.cacheId);
       event.nameEn = match && match[1]===event.name ? match[2] || '' : '';
       event.descEn = match && match[3]===event.desc ? match[4] || '' : '';
+    }
+    if (onTranslations && window.IHKG_SIGNUP_URL && events.some(e=>!e.cacheId || !e.nameEn || (e.desc && !e.descEn))) {
+      refreshTranslations().then(rows=>{
+        const byId = new Map(rows.map(row=>[row.id,row]));
+        for (const event of events) {
+          const row = byId.get(event.id);
+          if (!row) continue;
+          if (row.name === event.name) event.nameEn = row.nameEn;
+          if (row.desc === event.desc) event.descEn = row.descEn;
+        }
+        if (rows.length) onTranslations(events);
+      });
     }
     return events;
   }

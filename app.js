@@ -84,7 +84,7 @@ let events=[
 ];
 let eventState='loading', eventLoading=false;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function refreshEvents(){if(eventLoading)return;eventLoading=true;eventState='loading';if(tab==='events')render();try{events=await GuildEvents.load();eventState='ready'}catch{eventState='error'}finally{eventLoading=false;if(tab==='events')render()}}
+async function refreshEvents(){if(eventLoading)return;eventLoading=true;eventState='loading';if(tab==='events')render();try{events=await GuildEvents.load(updated=>{if(events===updated && tab==='events')render()});eventState='ready'}catch{eventState='error'}finally{eventLoading=false;if(tab==='events')render()}}
 function eventDays(){return [['all','ALL','전체'],...[...new Set(events.map(e=>e.day))].sort().map(d=>d==='pending'?[d,'TBD','미정']:[d,d.slice(5).replace('-','/'),['일','월','화','수','목','금','토'][new Date(d+'T12:00:00').getDay()]])]}
 
 let tab='map',day='all',query='',category='전체',showEnded=false,zoom=1;

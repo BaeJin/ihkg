@@ -217,9 +217,9 @@ window.GuildMap = (() => {
   }
 
   const entryPhotos={
-    'upper-entry':{title:'킨텍스/한강 방면 입구',photo:'upper-entry-original.jpg',direction:'차량 오른쪽의 입구 바닥',x:790,y:489,arrow:'M790 501Q751 508 672 433M679 456L672 433L698 438'},
-    'lower-entry':{title:'대화역 방면 오르막 입구',photo:'lower-entry.webp',direction:'오른쪽 자갈길 오르막 끝',x:602,y:438,arrow:'M744 419Q830 382 959 350M931 344L959 350L940 371'},
-    bridge:{title:'Center Camp HKG 다리 입구',photo:'center-entry.webp',direction:'흰색 천막 오른쪽 입구',x:314,y:282,arrow:'M326 294Q275 299 215 364M218 344L214 366L237 358'}
+    'upper-entry':{title:'농장 입구 (한강/킨텍스 방향)',photo:'upper-entry-original.jpg',direction:'차량 오른쪽의 입구 바닥',x:790,y:489,arrow:'M790 501Q751 508 672 433M679 456L672 433L698 438'},
+    'lower-entry':{title:'농장 입구 (대화역 방향)',photo:'lower-entry.webp',direction:'오른쪽 자갈길 오르막 끝',x:602,y:438,arrow:'M744 419Q830 382 959 350M931 344L959 350L940 371'},
+    bridge:{title:'농장 입구 (주차장 방면 도보 길)',photo:'center-entry.webp',direction:'흰색 천막 오른쪽 입구',x:314,y:282,arrow:'M326 294Q275 299 215 364M218 344L214 366L237 358'}
   };
   async function openCamp(id){
     if(entryPhotos[id]){

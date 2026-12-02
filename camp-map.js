@@ -90,7 +90,16 @@ window.GuildMap = (() => {
       </g>
       ${grove([349,423,497],[480,556,632])}
       ${grove([167,248],[480,556,632])}
-      ${grove([105,180,255],[307,392])}
+      ${grove([105,180,255],[307])}
+      ${grove([105],[392])}
+      <g class="zone-marker" data-camp="outdoor" role="button" tabindex="0" aria-label="OUTDOOR CAMP" transform="translate(217.5 392)">
+        <rect x="-69" y="-37" width="138" height="88" fill="transparent"/>
+        <g transform="scale(1.55)" stroke="#725d48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-31 12L-10-19L12 12Z" fill="#ddbc81"/><path d="M-10-19L9-22L32 9L12 12Z" fill="#a2ae8b"/>
+          <path d="M-18 12L-10-4L-4 12Z" fill="#725d48"/><path d="M-33 14L-22-2M32 9L37 13" fill="none"/>
+        </g>
+        <text class="facility-caption" y="44" text-anchor="middle">OUTDOOR CAMP</text>
+      </g>
       <g>
         <g class="zone-marker" data-camp="upper-entry" role="button" tabindex="0" aria-label="킨텍스/한강 방면 입구 사진">
           <rect x="29" y="674" width="68" height="66" fill="transparent"/>
@@ -247,6 +256,10 @@ window.GuildMap = (() => {
             <path d="${arrow}" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
         </svg>`);
+      return;
+    }
+    if(id==='outdoor'){
+      modal(`<div class="camp-sheet-title"><h2>야외 캠핑존</h2><p>나무 사이에 텐트를 치고 가을밤을 보내세요. 비가 조금 올 수도 있지만, 텐트 지붕에 톡톡 떨어지는 빗소리까지 더해지면 캠핑의 낭만은 두 배예요!</p></div><div class="camp-media"><img src="${new URL('media/outdoor-camp.jpg',scriptBase)}" alt="야외 캠핑존 현장 사진"></div>`);
       return;
     }
     if(id==='wild'||id==='chicken'){

@@ -33,6 +33,7 @@ window.GuildLanguage = (() => {
     "좋은 아이디어, 확정된 콘텐츠들은 길하 웹앱에 올려주시고요!": "Please post your ideas and confirmed activities in the Guild House web app!",
     "이 질문 하나를 마음에 품고 이번 주말 길드하우스에서 만나요! 🙌": "Keep that question in mind. See you at the Guild House this weekend! 🙌",
     "숙소와 텐트에는 침낭과 에어매트가 준비되어 있어요. 추울 때를 대비해 개인 담요도 챙겨 오시길 추천해요.": "Sleeping bags and inflatable sleeping mats are provided in the cabins and tents. We recommend bringing your own blanket in case it gets chilly.",
+    "바닥에 단열재가 깔려 있어 팩은 박을 수 없어요. 자립형 원터치·돔 텐트는 팩 없이 세우고, 줄 고정이 필요한 텐트는 물을 채운 물통 같은 무게추를 이용해 주세요.": "The floor is insulated, so please don’t drive tent pegs into it. Freestanding pop-up and dome tents can be pitched without pegs. If your tent needs guy lines, anchor them with weights such as filled water containers.",
     "오시는 길": "Directions",
     "주변 놀거리": "Explore nearby",
     "닫기": "Close",

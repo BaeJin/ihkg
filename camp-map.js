@@ -259,7 +259,7 @@ window.GuildMap = (() => {
       return;
     }
     if(id==='outdoor'){
-      modal(`<div class="camp-sheet-title"><h2>야외 캠핑존</h2><p>나무 사이에 텐트를 치고 가을밤을 보내세요. 비가 조금 올 수도 있지만, 텐트 지붕에 톡톡 떨어지는 빗소리까지 더해지면 캠핑의 낭만은 두 배예요!</p></div><div class="camp-media"><img src="${new URL('media/outdoor-camp.jpg',scriptBase)}" alt="야외 캠핑존 현장 사진"></div>`);
+      modal(`<div class="camp-sheet-title"><h2>야외 캠핑존</h2><p>이곳은 개인 텐트를 가져오시는 분 전용이에요. 나무 사이에 텐트를 치고 가을밤을 보내세요. 비가 조금 올 수도 있지만, 텐트 지붕에 톡톡 떨어지는 빗소리까지 더해지면 캠핑의 낭만은 두 배예요!</p></div><div class="camp-media"><img src="${new URL('media/outdoor-camp.jpg',scriptBase)}" alt="야외 캠핑존 현장 사진"></div>`);
       return;
     }
     if(id==='wild'||id==='chicken'){

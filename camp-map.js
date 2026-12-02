@@ -455,6 +455,6 @@ window.GuildMap = (() => {
     const guides={notices:showNotices,location:arrival,nearby:showNearby};
     document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=guides[b.dataset.guide]);
   }
-  return {render,bind,arrival};
+  return {render,bind,arrival,showNotices};
 })();
 

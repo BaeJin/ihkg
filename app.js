@@ -304,6 +304,14 @@ detailDialog.addEventListener('click',event=>{
 const promotedEvent=new URLSearchParams(location.search).get('event');
 if(promotedEvent)tab='events';
 render();
+function openSharedNotice(){
+  if(location.hash!=='#n')return;
+  if(detailDialog.open)detailDialog.close();
+  if(tab!=='map'){tab='map';render();}
+  GuildMap.showNotices();
+}
+window.addEventListener('hashchange',openSharedNotice);
+openSharedNotice();
 refreshEvents().then(()=>{
   if(!promotedEvent || tab!=='events' || detailDialog.open)return;
   const match=events.find(event=>decodeURIComponent(event.id)===promotedEvent);

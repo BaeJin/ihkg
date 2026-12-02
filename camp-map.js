@@ -3,14 +3,14 @@ window.GuildMap = (() => {
   const scriptBase = new URL('.', document.currentScript.src);
   // Abstract zones preserve the source plan's left/right orientation, not scale.
   const camps = [
-    {id:'tree',en:'TREE OF LIFE',name:'진입로 · 생명의 나무',x:120,y:755,source:['tree','entrance'],symbol:'✳'},
-    {id:'fire',en:'FIRE CIRCLE',name:'캠프파이어',x:492,y:384,source:[],symbol:'♨'},
+    {id:'tree',description:'농장에 들어서면 생명의 나무를 찾아보세요. 일행에게 “나무 앞에서 만나!” 하고 알려주기 좋은 길잡이예요.',en:'TREE OF LIFE',name:'진입로 · 생명의 나무',x:120,y:755,source:['tree','entrance'],symbol:'✳'},
+    {id:'fire',description:'해가 기울면 모닥불 곁에 동그랗게 모여 앉아요. 불꽃을 바라보며 쉬어도 좋고, 옆 사람과 오늘의 이야기를 나눠도 좋아요.',en:'FIRE CIRCLE',name:'캠프파이어',x:492,y:384,source:[],symbol:'♨'},
     {id:'plunge',en:'COLD PLUNGE',name:'콜드플런지',x:386,y:384,source:[]},
     {id:'main',en:'Center Camp HKG',name:'먹고 · 마시고 · 함께',x:422,y:222,source:['drinking','music','indoor'],symbol:'◉'},
     {id:'free',en:'INDOOR CAMP',name:'캠핑 존',x:365,y:208,source:['sauna','house'],symbol:'△'},
     {id:'hut',en:'CABIN 1',name:'캐빈 1',x:257,y:204,source:[],symbol:'⌂'},
     {id:'hut2',en:'CABIN 2',name:'캐빈 2',x:185,y:204,source:[]},
-    {id:'caravan',en:'CARAVAN',name:'카라반',x:105,y:204,source:['caravan'],symbol:'🚐'},
+    {id:'caravan',description:'카라반은 센터캠프 건너편에 있어요. 농장을 한 바퀴 돌다가 지금 어디쯤인지 궁금할 때 눈여겨볼 만한 이정표예요.',en:'CARAVAN',name:'카라반',x:105,y:204,source:['caravan'],symbol:'🚐'},
   ];
   const address='경기도 고양시 일산서구 대화동 1667-4';
   const parking=[{name:'대화농업체험공원 주차장',url:'https://naver.me/5T4pEsah',address:'경기도 고양시 일산서구 대수길 31-3',note:'공원 이용객과 함께 사용하는 주차장입니다. 요금과 개방 구역은 현장 안내를 확인해주세요.'},{name:'고양종합운동장 부설주차장',url:'https://naver.me/xFLsIsxD',address:'경기도 고양시 일산서구 중앙로 1601',note:'유료 주차장입니다. 경기·공연일에는 진입 구역과 주차 운영이 달라질 수 있습니다.'}];
@@ -136,7 +136,7 @@ window.GuildMap = (() => {
 
   function modal(content){
     let d=document.querySelector('#campDialog');
-    if(!d){d=document.createElement('dialog');d.id='campDialog';d.className='camp-dialog';document.querySelector('#app').append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{d.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});d.replaceChildren()});}
+    if(!d){d=document.createElement('dialog');d.id='campDialog';d.className='camp-dialog';document.querySelector('#app').append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(d.open)return;d.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});d.replaceChildren()});}
     d.querySelectorAll('video').forEach(v=>v.pause());
     d.innerHTML=`<button class="sheet-close" aria-label="닫기">×</button>${content}`;
     const heading=d.querySelector('h2');
@@ -148,14 +148,14 @@ window.GuildMap = (() => {
 
   // Relative positions follow the site-visit plan; furniture is symbolic.
   const insideSpaces=[
-    {id:'kitchen',title:'주방/식당',shape:'M14 48H89V357H14Z',x:52,y:212,icon:'kitchen',files:['kitchen-dining-tidy.webp']},
-    {id:'prep',title:'보조주방',shape:'M89 48H147V141H89Z',x:118,y:100,icon:'pot',files:['kitchen-clean.webp']},
-    {id:'wc1',title:'화장실 1',shape:'M147 48H204V141H147Z',x:175,y:100,icon:'wc',files:[]},
-    {id:'wc2',title:'화장실 2',shape:'M204 48H261V141H204Z',x:232,y:100,icon:'wc',files:[]},
+    {id:'kitchen',description:'함께 한 끼를 만드는 길드하우스의 부엌이에요. 메뉴를 고른 사람, 재료를 써는 사람, 맛을 보는 사람까지 한 팀이 되어 밥상을 차려봐요.',title:'주방/식당',shape:'M14 48H89V357H14Z',x:52,y:212,icon:'kitchen',files:['kitchen-dining-tidy.webp']},
+    {id:'prep',description:'여럿이 요리할 때 든든한 옆 부엌이에요. 메인 주방에서 한창 불을 쓰고 있다면 여기서 채소를 다듬거나 다음 접시를 준비해 주세요.',title:'보조주방',shape:'M89 48H147V141H89Z',x:118,y:100,icon:'pot',files:['kitchen-clean.webp']},
+    {id:'wc1',description:'숙소 컨테이너와 보조주방 사이에 화장실 두 칸이 나란히 있어요. 한쪽이 사용 중이면 바로 옆 칸을 이용해 주세요.',title:'화장실 1',shape:'M147 48H204V141H147Z',x:175,y:100,icon:'wc',files:[]},
+    {id:'wc2',description:'숙소 컨테이너와 보조주방 사이에 화장실 두 칸이 나란히 있어요. 한쪽이 사용 중이면 바로 옆 칸을 이용해 주세요.',title:'화장실 2',shape:'M204 48H261V141H204Z',x:232,y:100,icon:'wc',files:[]},
     ...[4,3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
-      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp?v=two-beds'],preview:true,description:'침실 컨테이너 1~4 공통 예상도입니다. 3×6m 공간에 2×1.5m 더블 에어침대 두 대를 가로로 놓을 예정입니다. 머리는 창문 쪽 벽에 두고 발치에는 약 1m를 남깁니다.'})),
-    {id:'lounge',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
-    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-interior-reference.png'],preview:true,description:'첫 번째 이미지는 인조잔디와 텐트 배치 예상도입니다. 두 번째는 에어침대를 놓은 텐트 내부 참고 사진입니다.'}
+      shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp?v=two-beds'],preview:true,description:'하루를 마치고 편히 쉴 수 있는 숙소예요. 3×6m 컨테이너마다 창문 쪽으로 더블 에어침대 두 대를 나란히 놓을 예정이에요. 발치에는 짐을 두고 오갈 수 있도록 약 1m를 비워둡니다.'})),
+    {id:'lounge',description:'파티의 중심은 라운지의 큰 테이블이에요. 아는 얼굴 옆에 한 자리, 처음 본 길드원 옆에 한 자리. 의자를 당겨 앉아 오늘 가장 재미있었던 이야기를 들려주세요.',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
+    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-interior-reference.png'],preview:true,description:'단열재 마감을 마친 100평 남짓의 넓고 쾌적한 무료 실내 캠핑장이에요. 비가 와도 지붕 아래에서 캠핑을 즐길 수 있어요. 텐트 가져오셔도 됩니다!'}
   ];
   function insideIcon(id){
     const icons={
@@ -192,7 +192,7 @@ window.GuildMap = (() => {
       </svg>`;
   }
   function openInterior(initialSpace){
-    const d=modal(`<section class="camp-interior"><button class="inside-back" aria-label="Back to camp map">← MAP</button><div class="inside-heading"><span class="eyebrow">INSIDE THE CAMP</span><h2>Center Camp HKG</h2></div>${interiorPlan()}<p class="inside-hint">Select a space to explore</p><section class="inside-detail" aria-live="polite"><div class="inside-detail-heading"><h3>Make yourself at home.</h3><span>— / ${String(insideSpaces.length).padStart(2,'0')}</span></div><p class="inside-description">A place to eat, rest and spend time together.</p><div class="camp-media inside-media"></div></section></section>`);
+    const d=modal(`<section class="camp-interior"><button class="inside-back" aria-label="Back to camp map">← MAP</button><div class="inside-heading"><span class="eyebrow">INSIDE THE CAMP</span><h2>Center Camp HKG</h2></div>${interiorPlan()}<p class="inside-hint">지도에서 궁금한 공간을 눌러보세요.</p><section class="inside-detail" aria-live="polite"><div class="inside-detail-heading"><h3>Center Camp HKG</h3><span>— / ${String(insideSpaces.length).padStart(2,'0')}</span></div><p class="inside-description">주방에서 함께 차린 밥상이 라운지의 긴 수다로 이어지는 곳이에요. 오늘 머물 자리를 지도에서 골라보세요.</p><div class="camp-media inside-media"></div></section></section>`);
     d.querySelector('.inside-back').onclick=()=>d.close();
     function select(id){
       const p=insideSpaces.find(s=>s.id===id);
@@ -202,12 +202,12 @@ window.GuildMap = (() => {
       const target=d.querySelector('.inside-media');
       target.replaceChildren();
       const description=d.querySelector('.inside-description');
-      description.textContent=p.description || (p.files.length?(p.preview?'현장 사진에 인조잔디와 배치 드로잉을 더한 예상도입니다.':'현장 사진을 바탕으로 정리한 이미지입니다.'):'아직 등록된 사진이 없습니다.');
+      description.textContent=p.description;
       for(const file of p.files){
         const image=document.createElement('img');
         image.alt=file==='tent-interior-reference.png'?'에어침대를 놓은 텐트 내부 참고 사진':p.title+(p.preview?' 배치 예상도':' 사진');
         image.src=new URL('media/'+file,scriptBase);
-        image.onerror=()=>{if(image.isConnected)description.textContent='사진을 불러오지 못했습니다.';};
+        image.onerror=()=>{image.closest('figure')?.remove();image.remove();};
         if(file==='tent-interior-reference.png'){
           target.append(image);
         }else{
@@ -225,14 +225,14 @@ window.GuildMap = (() => {
   }
 
   const entryPhotos={
-    'upper-entry':{title:'농장 입구 (한강/킨텍스 방향)',photo:'upper-entry-original.jpg',direction:'차량 오른쪽의 입구 바닥',x:790,y:489,arrow:'M790 501Q751 508 672 433M679 456L672 433L698 438'},
-    'lower-entry':{title:'농장 입구 (대화역 방향)',photo:'lower-entry.webp',direction:'오른쪽 자갈길 오르막 끝',x:602,y:438,arrow:'M744 419Q830 382 959 350M931 344L959 350L940 371'},
-    bridge:{title:'농장 입구 (주차장 방면 도보 길)',photo:'center-entry.webp',direction:'흰색 천막 오른쪽 입구',x:314,y:282,arrow:'M326 294Q275 299 215 364M218 344L214 366L237 358'}
+    'upper-entry':{description:'한강이나 킨텍스 쪽에서 오셨다면 이 입구로 들어오세요.',title:'농장 입구 (한강/킨텍스 방향)',photo:'upper-entry-original.jpg',direction:'차량 오른쪽의 입구 바닥',x:790,y:489,arrow:'M790 501Q751 508 672 433M679 456L672 433L698 438'},
+    'lower-entry':{description:'대화역 쪽에서 오셨다면 오른쪽 자갈길을 따라 오르세요. 오르막 끝이 농장 입구예요.',title:'농장 입구 (대화역 방향)',photo:'lower-entry.webp',direction:'오른쪽 자갈길 오르막 끝',x:602,y:438,arrow:'M744 419Q830 382 959 350M931 344L959 350L940 371'},
+    bridge:{description:'주차장에서 짧은 길로 걸어오면 만나는 입구예요. 좁은 다리를 건너 흰 천막 오른쪽으로 들어오세요.',title:'농장 입구 (주차장 방면 도보 길)',photo:'center-entry.webp',direction:'흰색 천막 오른쪽 입구',x:314,y:282,arrow:'M326 294Q275 299 215 364M218 344L214 366L237 358'}
   };
   async function openCamp(id){
     if(entryPhotos[id]){
-      const {title,photo,direction,x,y,arrow}=entryPhotos[id];
-      modal(`<div class="camp-sheet-title"><span class="eyebrow">ENTRY</span><h2>${title}</h2></div>
+      const {title,description,photo,direction,x,y,arrow}=entryPhotos[id];
+      modal(`<div class="camp-sheet-title"><span class="eyebrow">ENTRY</span><h2>${title}</h2><p>${description}</p></div>
         <svg viewBox="0 0 1000 750" width="100%" role="img" aria-label="${direction} 방향을 표시한 현장 사진">
           <image href="${new URL('media/'+photo,scriptBase)}" width="1000" height="750"/>
           <g style="filter:drop-shadow(0 2px 3px #25354b) drop-shadow(0 0 4px #ecfaff)" fill="white">
@@ -247,15 +247,14 @@ window.GuildMap = (() => {
       const title=wild?'나무 지역':'닭';
       const files=wild?['IMG_9668.jpg','IMG_9670.jpg']:['camp-chickens.webp'];
       const photos=files.map(file=>`<img src="${new URL('media/'+file,scriptBase)}" alt="${title} 현장 사진">`).join('');
-      modal(`<div class="camp-sheet-title"><span class="eyebrow">${wild?'WILD':'CHICKEN'}</span><h2>${title}</h2></div><div class="camp-media">${photos}</div>`);
+      modal(`<div class="camp-sheet-title"><span class="eyebrow">${wild?'WILD':'CHICKEN'}</span><h2>${title}</h2><p>${wild?'길드하우스에서 잠깐 산책을 나선다면 나무 사이를 걸어보세요. 나란히 걷다 보면 실내에서 나누던 이야기도 조금 더 느긋하게 이어져요.':'생명의 나무 근처에는 농장의 닭들이 있어요. 지나가는 길에 잠시 걸음을 늦추고, 무엇을 쪼고 있는지 가만히 구경해 보세요.'}</p></div><div class="camp-media">${photos}</div>`);
       return;
     }
     if(id==='main'||id==='free'){openInterior(id==='free'?'indoor':null);return;}
     const p=camps.find(c=>c.id===id);
-    if(id==='plunge'){modal(`<div class="camp-sheet-title"><span class="eyebrow">COLD PLUNGE</span><h2>콜드플런지</h2><p>모닥불 옆에 있습니다.</p></div>`);return;}
+    if(id==='plunge'){modal(`<div class="camp-sheet-title"><span class="eyebrow">COLD PLUNGE</span><h2>콜드플런지</h2><p>모닥불 옆에서 폴의 콜드플런지가 열려요. 찬물에 들어가는 기분이 궁금했다면 폴에게 먼저 말을 걸어보세요.</p></div>`);return;}
     const sources=p.source.map(id=>window.GUILD_PLACES.find(c=>c.id===id)).filter(Boolean);
-    const planned=['free','fire'].includes(id);
-    const d=modal(`<div class="camp-sheet-title"><span class="eyebrow">${p.en}</span><h2>${p.en}</h2><p>${planned?'Activities and availability will be announced.':'Explore our shared space.'}</p></div><div class="camp-media" aria-live="polite">${sources.length?'Loading photos…':'Photos coming soon.'}</div>`);
+    const d=modal(`<div class="camp-sheet-title"><span class="eyebrow">${p.en}</span><h2>${p.en}</h2><p>${p.description}</p></div><div class="camp-media" aria-live="polite">${sources.length?'Loading photos…':''}</div>`);
     if(!sources.length)return;
     const target=d.querySelector('.camp-media');
     try{await assets();if(!d.open||!target.isConnected)return;target.replaceChildren();

@@ -125,6 +125,7 @@ window.GuildMap = (() => {
   function parkingLinks(){return `<div class="parking-simple location-parking">${parking.map((p,i)=>`<a href="${p.url||naver(p.name)}" target="_blank" rel="noopener"><span>주차 위치 ${i?'B':'A'} <small>(${p.name})</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div>`;}
   function shortcutButtons(){
     const shortcuts=[
+      ['notices','길하 공지사항','길하 공지사항','<path d="M5 13h7l13-7v20l-13-7H5z" fill="#dfc29a"/><path d="m8 19 2 8h4l-2-8M12 13v6M28 12l2-1m-2 6h2"/>'],
       ['location','오시는 길','오시는 길','<path d="M3 7L11 3L21 7L29 3V25L21 29L11 25L3 29ZM11 3V25M21 7V29"/><circle cx="16" cy="14" r="3"/><path d="M16 17V21"/>'],
       ['nearby','주변 놀거리','주변 놀거리','<circle cx="16" cy="16" r="13"/><path d="m22 10-4 8-8 4 4-8Z"/>']
     ];
@@ -363,6 +364,28 @@ window.GuildMap = (() => {
     d.querySelectorAll('.route-options input').forEach(input=>input.addEventListener('change',draw));
     draw();
   }
+  function showNotices(){
+    modal(`<article class="guild-notice">
+        <h2>길하 공지사항</h2>
+        <h3>☕ 1. Bring Your Cup</h3>
+        <p>길드하우스에서 함께 커피도 마시고, 일회용품도 줄이고, 앞으로 나만의 길드하우스 컵으로 사용하면 좋겠습니다.</p>
+        <h3>🎁 2. Bring Your Gift</h3>
+        <p>버닝맨의 10가지 원칙 중 하나는 'Gifting'입니다. 대가나 보답을 기대하지 않고, 내가 가진 것을 기꺼이 공동체에 나누는 문화입니다.</p>
+        <p>이번 길드하우스에 오실 때도 각자가 커뮤니티에 기여할 수 있는 작은 선물을 하나씩 준비해 보면 어떨까요?</p>
+        <ul>
+        <li>함께 나누고 싶은 음식이나 음료</li>
+        <li>최근 발견한 재미있는 지식이나 인사이트</li>
+        <li>직접 만들어 본 AI 도구나 생산성 팁</li>
+        <li>다른 길드원들을 위한 짧은 공유 세션</li>
+        <li>내가 가진 재능, 경험, 혹은 누군가를 돕는 시간</li>
+        </ul>
+        <p>거창할 필요도, 돈을 쓸 필요도 없습니다. 물론 필수가 아닌 권장 사항입니다. 준비하지 못했더라도 편하게 오세요.</p>
+        <p>길드하우스가 누군가 준비한 것을 소비하는 자리를 넘어, 우리 각자가 조금씩 기여하며 함께 만들어가는 공간이 되었으면 합니다.</p>
+        <blockquote>What can I bring to the community?</blockquote>
+        <p>좋은 아이디어, 확정된 콘텐츠들은 길하 웹앱에 올려주시고요!</p>
+        <p>이 질문 하나를 마음에 품고 이번 주말 길드하우스에서 만나요! 🙌</p>
+      </article>`);
+  }
   function showNearby(){
     const places=[
       {name:'고양국가대표야구훈련장',travel:{km:0.8,car:3,walk:11},note:'월드베이스볼클래식(WBC)과 아시안게임에 나서는 야구 대표팀을 위해 대화동에 마련한 구장이에요. 학교 야구팀과 사회인 야구팀도 이 그라운드에서 훈련하고 경기를 치러요.'},
@@ -414,7 +437,7 @@ window.GuildMap = (() => {
   function bind(){
     document.querySelectorAll('[data-camp]').forEach(b=>{b.onclick=()=>openCamp(b.dataset.camp);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCamp(b.dataset.camp);}};});
     document.querySelectorAll('[data-arrival]').forEach(b=>b.onclick=()=>arrival());
-    const guides={location:arrival,nearby:showNearby};
+    const guides={notices:showNotices,location:arrival,nearby:showNearby};
     document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=guides[b.dataset.guide]);
   }
   return {render,bind,arrival};

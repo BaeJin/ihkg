@@ -336,3 +336,14 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 .community-page a.community-link .community-icon{color:#425940}
 
 .entry-caption{fill:#ad4a29;font-size:13px;font-weight:650}
+
+.guild-notice{padding:20px;color:#514638;font-size:15px;line-height:1.7;overflow-wrap:break-word}
+.guild-notice h2{margin:0 40px 18px 0;font-size:22px}
+.guild-notice h3{margin:22px 0 8px;color:#694e34;font-size:18px}
+.guild-notice p,.guild-notice ul{margin:10px 0}
+.guild-notice ul{padding-inline-start:1.4em}
+.guild-notice blockquote{margin:18px 0;padding-inline-start:12px;border-inline-start:3px solid #b48141;font:italic 18px/1.5 Georgia,serif}
+@media(prefers-reduced-motion:no-preference){
+  [data-guide="notices"] svg{transform-origin:35% 65%;animation:notice-wiggle 5.6s ease-in-out infinite}
+  @keyframes notice-wiggle{0%,8%,16%,100%{transform:rotate(0)}4%{transform:rotate(-7deg)}12%{transform:rotate(-4deg)}}
+}

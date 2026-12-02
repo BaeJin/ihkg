@@ -32,6 +32,7 @@ window.GuildLanguage = (() => {
     "길드하우스가 누군가 준비한 것을 소비하는 자리를 넘어, 우리 각자가 조금씩 기여하며 함께 만들어가는 공간이 되었으면 합니다.": "It’s lovely to come along and enjoy what someone else has put together. Our hope for the Guild House is that each of us also gets to contribute a little and shape the weekend together.",
     "좋은 아이디어, 확정된 콘텐츠들은 길하 웹앱에 올려주시고요!": "Please post your ideas and confirmed activities in the Guild House web app!",
     "이 질문 하나를 마음에 품고 이번 주말 길드하우스에서 만나요! 🙌": "Keep that question in mind. See you at the Guild House this weekend! 🙌",
+    "숙소와 텐트에는 침낭과 에어매트가 준비되어 있어요. 추울 때를 대비해 개인 담요도 챙겨 오시길 추천해요.": "Sleeping bags and inflatable sleeping mats are provided in the cabins and tents. We recommend bringing your own blanket in case it gets chilly.",
     "오시는 길": "Directions",
     "주변 놀거리": "Explore nearby",
     "닫기": "Close",

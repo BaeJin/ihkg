@@ -204,6 +204,9 @@ window.GuildMap = (() => {
       target.replaceChildren();
       const description=d.querySelector('.inside-description');
       description.textContent=p.description;
+      if(p.group==='sleep' || p.id==='indoor'){
+        description.append(document.createElement('br'),'숙소와 텐트에는 침낭과 에어매트가 준비되어 있어요. 추울 때를 대비해 개인 담요도 챙겨 오시길 추천해요.');
+      }
       for(const file of p.files){
         const image=document.createElement('img');
         image.alt=file==='tent-interior-reference.png'?'에어침대를 놓은 텐트 내부 참고 사진':p.title+(p.preview?' 배치 예상도':' 사진');

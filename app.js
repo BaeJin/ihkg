@@ -284,7 +284,7 @@ function bindPromotion(event){
   };
 }
 function detail(id){const event=events.find(e=>e.id===id);if(!event)return;const e=Object.fromEntries(Object.entries(event).map(([k,v])=>[k,escapeHTML(v)]));$('#detailbody').innerHTML=`<div class="details"><button class="close" style="position:static;color:inherit;float:right" aria-label="닫기">×</button>${eventSummary(e,'h2')}<button type="button" class="detail-action" id="copy-promotion">홍보문구 복사</button><div id="promotion-status" role="status"></div><p class="notice">프로그램과 일정은 변경될 수 있습니다.</p></div>`;$('#detail .close').onclick=()=>$('#detail').close();if(!$('#detail').open)$('#detail').showModal();bindPromotion(event);GuildSignup.mount(event)}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;query='';day='all';render()});$('#mode').onclick=()=>{tab=tab==='map'?'events':'map';render()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(location.hash==='#events' && tab!=='events')history.replaceState(null,'',location.pathname+location.search);query='';day='all';render()});$('#mode').onclick=()=>{tab=tab==='map'?'events':'map';render()};
 const detailDialog=$('#detail');
 function onBackdrop(event){
   if(event.target!==detailDialog)return false;
@@ -304,14 +304,21 @@ detailDialog.addEventListener('click',event=>{
 const promotedEvent=new URLSearchParams(location.search).get('event');
 if(promotedEvent)tab='events';
 render();
-function openSharedNotice(){
+function openSharedDestination(){
+  if(location.hash==='#events'){
+    const campDialog=document.querySelector('#campDialog[open]');
+    if(campDialog)campDialog.close();
+    if(detailDialog.open)detailDialog.close();
+    document.querySelector('[data-tab="events"]').click();
+    return;
+  }
   if(location.hash!=='#n')return;
   if(detailDialog.open)detailDialog.close();
   if(tab!=='map'){tab='map';render();}
   GuildMap.showNotices();
 }
-window.addEventListener('hashchange',openSharedNotice);
-openSharedNotice();
+window.addEventListener('hashchange',openSharedDestination);
+openSharedDestination();
 refreshEvents().then(()=>{
   if(!promotedEvent || tab!=='events' || detailDialog.open)return;
   const match=events.find(event=>decodeURIComponent(event.id)===promotedEvent);

@@ -1,5 +1,10 @@
 window.GuildLanguage = (() => {
   const english = new Map(Object.entries({
+    "조용한 쉼터": "Quiet Nook",
+    "잠깐 속도를 늦추고 싶은 분을 위한 공간이에요. 조용히 쉬거나 작은 목소리로 담소를 나누세요. 노트북을 펴고 밀린 일을 마무리해도 좋아요.": "Take a quiet break, catch up with someone in a low voice, or open your laptop and get a little work done.",
+    "철제 화목난로": "Metal wood-burning stove",
+    "캠핑 존과 쉼터 사이 문": "Door between the indoor camp and Quiet Nook",
+    "복도에서 쉼터로 통하는 문": "Hallway door to the Quiet Nook",
     "🏡 밤리단길(정발산동) 핫플 맛집": "🏡 Bamridan-gil favorites (Jeongbalsan-dong)",
     "2리식당": "2ri Sikdang",
     "정갈하고 감각적인 퓨전 한식·일식 덮밥과 파스타가 어우러지는 밤리단길 인기 식당": "A neighborhood favorite for Korean-Japanese fusion rice bowls and pasta.",

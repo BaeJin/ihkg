@@ -350,3 +350,8 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
 
 .dining-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.dining-links a{font-size:13px;color:#46553f;text-underline-offset:3px}
 @media(max-width:420px){.abstract-guide>.map-shortcuts{gap:4px}.map-shortcuts .offsite-parking{min-width:0;flex:1;max-width:80px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .inside-plan .stove-flame{transform-box:fill-box;transform-origin:center bottom;animation:stove-glow 2.2s ease-in-out infinite alternate}
+  @keyframes stove-glow{from{opacity:.78;transform:scale(.96,.88)}to{opacity:1;transform:scale(1,1.04)}}
+}

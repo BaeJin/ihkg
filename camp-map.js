@@ -165,8 +165,9 @@ window.GuildMap = (() => {
     {id:'wc2',description:'숙소 컨테이너와 보조주방 사이에 화장실 두 칸이 나란히 있어요. 한쪽이 사용 중이면 바로 옆 칸을 이용해 주세요.',title:'화장실 2',shape:'M204 48H261V141H204Z',x:232,y:100,icon:'wc',files:[]},
     ...[4,3,2,1].map((n,i)=>({id:'sleep'+n,title:'침실 컨테이너 '+n,label:'침실 '+n,
       shape:`M${261+i*54} 48h54v93h-54Z`,x:288+i*54,y:100,icon:'bed',group:'sleep',files:['sleep-container-dec.webp?v=two-beds'],preview:true,description:'하루를 마치고 편히 쉴 수 있는 숙소예요. 3×6m 컨테이너마다 창문 쪽으로 더블 에어침대 두 대를 나란히 놓을 예정이에요. 발치에는 짐을 두고 오갈 수 있도록 약 1m를 비워둡니다.'})),
-    {id:'lounge',description:'파티의 중심은 라운지의 큰 테이블이에요. 아는 얼굴 옆에 한 자리, 처음 본 길드원 옆에 한 자리. 의자를 당겨 앉아 오늘 가장 재미있었던 이야기를 들려주세요.',title:'라운지',shape:'M89 183H189V242H261V357H89Z',x:157,y:284,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
-    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H261V242H189V183H537Z',x:414,y:272,icon:'tent',files:['camp-zone-dec.webp','tent-interior-reference.png'],preview:true,description:'단열재 마감을 마친 100평 남짓의 넓고 쾌적한 무료 실내 캠핑장이에요. 비가 와도 지붕 아래에서 캠핑을 즐길 수 있어요. 텐트 가져오셔도 됩니다!'}
+    {id:'lounge',description:'파티의 중심은 라운지의 큰 테이블이에요. 아는 얼굴 옆에 한 자리, 처음 본 길드원 옆에 한 자리. 의자를 당겨 앉아 오늘 가장 재미있었던 이야기를 들려주세요.',title:'라운지',shape:'M89 183H261V357H89Z',x:175,y:270,icon:'music',files:['lounge-plan.webp?v=4'],preview:true},
+    {id:'retreat',title:'조용한 쉼터',shape:'M347 183H432V357H347Z',x:390,y:268,icon:'chair',files:[],description:'잠깐 속도를 늦추고 싶은 분을 위한 공간이에요. 조용히 쉬거나 작은 목소리로 담소를 나누세요. 노트북을 펴고 밀린 일을 마무리해도 좋아요.'},
+    {id:'indoor',title:'캠핑 존',shape:'M537 48H603V357H432V183H537Z',x:518,y:268,icon:'tent',files:['camp-zone-dec.webp','tent-interior-reference.png'],preview:true,description:'단열재 마감을 마친 100평 남짓의 넓고 쾌적한 무료 실내 캠핑장이에요. 비가 와도 지붕 아래에서 캠핑을 즐길 수 있어요. 텐트 가져오셔도 됩니다!'}
   ];
   function insideIcon(id){
     const icons={
@@ -175,6 +176,8 @@ window.GuildMap = (() => {
       pot:'<g stroke="#885139"><path d="M-24-3H24V14Q24 24 14 24H-14Q-24 24-24 14Z" fill="#dfa07d"/><path d="M-29-4H29M-24 2H-32V9H-24M24 2H32V9H24M-22-8Q0-23 22-8Z" fill="#e9bb92"/><path d="M-5-16Q0-25 5-16" stroke-width="3"/></g>',
       wc:'<g stroke="#477981"><rect x="-23" y="-26" width="14" height="30" rx="3" fill="#9ec9cc"/><path d="M-16 3H27Q25 19 9 20L13 28H-7L-4 17Q-15 13-16 3Z" fill="#d2e7e5"/><path d="M-10 0H27" stroke-width="4"/></g>',
       bed:'<g stroke="#68557c"><path d="M-34-19V23M34-2V23M-34 13H34" stroke-width="4"/><rect x="-28" y="-12" width="17" height="13" rx="4" fill="#f1e7ed"/><path d="M-8-10H24Q33-10 33-2V8H-32V1H-8Z" fill="#b8a7ce"/></g>',
+      chair:'<g stroke="#776a58"><path d="M-21 4l-4-22q-1-6 5-6H0q5 0 6 5l4 19" fill="#cebfab"/><path d="M-21 0H21q6 0 6 6v7h-48Z" fill="#dfd2bf"/><path d="M-16 13l-4 13m38-13 4 13" stroke-width="3"/></g>',
+      stove:'<g stroke="#574c42"><path d="M8-12V-35h7v23" fill="#756c62"/><rect x="-20" y="-13" width="41" height="31" rx="3" fill="#60594f"/><rect x="-14" y="-8" width="24" height="19" rx="2" fill="#382f28"/><path class="stove-flame" d="M-10 8q-4-5 3-12 0 5 3 5l3-7q8 12 0 15Z" fill="#e9a45d" stroke="none"/><path d="M14-3v6m-28 15-2 6m30-6 2 6" stroke-width="3"/></g>',
       tent:'<g stroke="#526b4f"><path d="M-38 28L0-32L38 28Z" fill="#a6bc8c"/><path d="M-16 28L0-6L16 28Z" fill="#eaedd3"/><path d="M0-32V-6M-44 28H44"/></g>',
       music:'<g stroke="#845337" fill="#cf9253"><path d="M-13 18V-23L27-31V10M-13-12L27-20V-31L-13-23Z" stroke-width="3"/><ellipse cx="-22" cy="20" rx="10" ry="7"/><ellipse cx="18" cy="13" rx="10" ry="7"/></g>'
     };
@@ -188,16 +191,19 @@ window.GuildMap = (() => {
       <g transform="rotate(180 308.5 202.5)">
       <rect class="inside-outline" x="14" y="48" width="589" height="309"/>
       <rect x="477" y="48" width="60" height="93" fill="#cbc8c3" stroke="#a79c8b" role="img" aria-label="사용할 수 없는 공간"/>
+      <rect x="261" y="183" width="86" height="174" fill="#cbc8c3" stroke="#a79c8b" role="img" aria-label="사용할 수 없는 공간"/>
       ${insideSpaces.map(p=>`<g class="inside-space" data-inside="${p.id}" role="button" tabindex="0" aria-label="${p.title}" aria-pressed="false">
         <path class="floor-zone" d="${p.shape}"/>
+        ${p.id==='indoor'?`<g transform="translate(570 83) rotate(180) scale(.72)" role="img" aria-label="철제 화목난로">${insideIcon('stove')}</g>`:''}
         <g transform="rotate(180 ${p.x} ${p.y})">
         ${p.icon?`<g transform="translate(${p.x} ${p.y-23}) scale(.6)">${insideIcon(p.icon)}</g>`:''}
         <text x="${p.x}" y="${p.y+(p.icon?16:0)}" text-anchor="middle">${p.label||p.title}</text></g></g>`).join('')}
-      ${insideDoor(89,183,'복도에서 라운지로 통하는 문',true)}
+      ${insideDoor(196,183,'복도에서 라운지로 통하는 문',true)}
       ${insideDoor(537,143,'복도 왼쪽 캠핑 존 쪽 문')}
       ${insideDoor(40,48,'주방/식당 하단 문',true)}
       ${insideDoor(89,246,'라운지와 주방/식당 사이 문',false,72)}
-      ${insideDoor(202,242,'라운지 왼쪽 하단 캠핑 존 쪽 문',true)}
+      ${insideDoor(432,250,'캠핑 존과 쉼터 사이 문')}
+      ${insideDoor(371,183,'복도에서 쉼터로 통하는 문',true)}
       ${insideDoor(603,234,'캠핑 존 왼쪽 문',false,72)}
       </g>
       </svg>`;

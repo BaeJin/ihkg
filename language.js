@@ -1,5 +1,16 @@
 window.GuildLanguage = (() => {
   const english = new Map(Object.entries({
+    "🏡 밤리단길(정발산동) 핫플 맛집": "🏡 Bamridan-gil favorites (Jeongbalsan-dong)",
+    "2리식당": "2ri Sikdang",
+    "정갈하고 감각적인 퓨전 한식·일식 덮밥과 파스타가 어우러지는 밤리단길 인기 식당": "A neighborhood favorite for Korean-Japanese fusion rice bowls and pasta.",
+    "뭄알로이": "Mum Aroi",
+    "태국 현지 감성 가득한 분위기에서 팟타이, 쏨땀, 커리 등 본토 태국 요리를 맛볼 수 있는 곳": "Enjoy pad thai, som tam and curries in a setting that feels like Thailand.",
+    "피치스프링스": "Peach Springs",
+    "아기자기한 미국 감성 인테리어와 수제 버거, 칠리 치즈 프라이, 셰이크가 매력적인 브런치·버거 맛집": "An American-style brunch spot serving handmade burgers, chili cheese fries and shakes.",
+    "에그앤피넛": "Egg & Peanut",
+    "촉촉한 브리오슈 번에 부드러운 스크램블 에그가 듬뿍 들어간 에그 샌드위치·브런치 맛집": "Stop in for brunch and an egg sandwich piled with soft scrambled eggs on a tender brioche bun.",
+    "밤가시버거": "Bamgasi Burger",
+    "육즙 가득한 두툼한 수제 패티와 고소한 번이 일품인 밤리단길 대표 수제버거 성지": "A Bamridan-gil burger favorite known for thick, juicy handmade patties and flavorful buns.",
     "청정바지락칼국수": "Cheongjeong Bajirak Kalguksu",
     "바지락이 듬뿍 들어가 속까지 확 풀리는 시원하고 깔끔한 국물 맛": "Clams fill the bowl and give the noodle broth a clean, briny finish.",
     "🍲 든든한 한식 & 수육 맛집": "🍲 Hearty Korean meals & suyuk",

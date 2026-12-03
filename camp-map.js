@@ -180,7 +180,7 @@ window.GuildMap = (() => {
       stove:'<g stroke="#574c42"><path d="M8-12V-35h7v23" fill="#756c62"/><rect x="-20" y="-13" width="41" height="31" rx="3" fill="#60594f"/><rect x="-14" y="-8" width="24" height="19" rx="2" fill="#382f28"/><path class="stove-flame" d="M-10 8q-4-5 3-12 0 5 3 5l3-7q8 12 0 15Z" fill="#e9a45d" stroke="none"/><path d="M14-3v6m-28 15-2 6m30-6 2 6" stroke-width="3"/></g>',
       tent:'<g stroke="#526b4f"><path d="M-38 28L0-32L38 28Z" fill="#a6bc8c"/><path d="M-16 28L0-6L16 28Z" fill="#eaedd3"/><path d="M0-32V-6M-44 28H44"/></g>',
       music:`<g class="lounge-notes" stroke="#845337" fill="#cf9253"><path d="M-13 18V-23L27-31V10M-13-12L27-20V-31L-13-23Z" stroke-width="3"/><ellipse cx="-22" cy="20" rx="10" ry="7"/><ellipse cx="18" cy="13" rx="10" ry="7"/></g>
-        ${[0,1,2].map(i=>`<g transform="translate(${30+i*24} ${-i*7})"><g class="lounge-little-note" style="--note-delay:${i*.45}s" opacity="0" stroke="#845337" fill="#cf9253"><ellipse cx="11" cy="-17" rx="5" ry="3.5"/><path d="M15-18v-13l6 3" fill="none" stroke-width="2.5"/></g></g>`).join('')}`
+        ${[-1,1].map(direction=>`<g transform="translate(${direction<0?-55:30} ${direction<0?0:-6})"><g class="lounge-little-note" style="--note-delay:${direction<0?0:2.1}s;--drift-x:${direction<0?-14:17}px" opacity="0" stroke="#845337" fill="#cf9253"><ellipse cx="11" cy="-17" rx="5" ry="3.5"/><path d="M15-18v-13l6 3" fill="none" stroke-width="2.5"/></g></g>`).join('')}`
     };
     return `<g class="inside-furniture" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</g>`;
   }

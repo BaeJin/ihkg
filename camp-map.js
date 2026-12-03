@@ -136,7 +136,8 @@ window.GuildMap = (() => {
     const shortcuts=[
       ['notices','길하 공지사항','길하 공지사항','<path d="M5 13h7l13-7v20l-13-7H5z" fill="#dfc29a"/><path d="m8 19 2 8h4l-2-8M12 13v6M28 12l2-1m-2 6h2"/>'],
       ['location','오시는 길','오시는 길','<path d="M3 7L11 3L21 7L29 3V25L21 29L11 25L3 29ZM11 3V25M21 7V29"/><circle cx="16" cy="14" r="3"/><path d="M16 17V21"/>'],
-      ['nearby','주변 놀거리','주변 놀거리','<circle cx="16" cy="16" r="13"/><path d="m22 10-4 8-8 4 4-8Z"/>']
+      ['nearby','주변 놀거리','주변 놀거리','<circle cx="16" cy="16" r="13"/><path d="m22 10-4 8-8 4 4-8Z"/>'],
+      ['dining','주변 맛집','주변 맛집','<path d="M3 16h26c-1 8-6 11-13 11S4 24 3 16Z" fill="#e7ca9e"/><path d="M11 28h10M12 14 24 4m-7 10 11-8M7 12c-3-3 3-4 0-7"/>']
     ];
     return shortcuts.map(([id,label,title,icon])=>
       `<button class="offsite-parking" data-guide="${id}" aria-label="${title}" aria-haspopup="dialog" title="${title}"><svg viewBox="0 0 32 32" aria-hidden="true">${icon}</svg><span>${label}</span></button>`
@@ -432,6 +433,19 @@ window.GuildMap = (() => {
         <p>이 질문 하나를 마음에 품고 이번 주말 길드하우스에서 만나요! 🙌</p>
       </article>`);
   }
+  function showDining(){
+    const places=[
+      ["등촌샤브칼국수 본점", "설명이 필요 없는 ‘본점의 품격’, 얼큰한 국물과 볶음밥의 정석", [["네이버 지도", "등촌샤브칼국수 본점"]]],
+      ["봉이칼국수보쌈", "푸짐한 굴보쌈에 불향 가득 쭈꾸미, 칼국수까지 완벽한 조합", [["일산점 지도", "일산 봉이칼국수보쌈"], ["덕이점 지도", "봉이칼국수보쌈 덕이점"]]],
+      ["덕이동 주막", "구수한 털레기수제비와 보리밥, 매콤한 쭈꾸미가 일품인 곳", [["네이버 지도", "일산 덕이동 주막"]]],
+      ["일산칼국수 본점", "진하고 깊은 닭육수에 바지락이 어우러진 일산 대표 닭칼국수", [["네이버 지도", "일산칼국수 본점"]]]
+    ];
+    const entries=places.map(([name,description,maps])=>{
+      const links=maps.map(([label,query])=>`<a href="${naver(query)}" target="_blank" rel="noopener">${label}</a>`).join('');
+      return `<article class="parking-location-row"><strong>${name}</strong><p>${description}</p><div class="dining-links">${links}</div></article>`;
+    }).join('');
+    modal(`<div class="camp-sheet-title"><h2>주변 맛집</h2></div><section class="parking-section guide-places"><h3>🍜 일산 대표 칼국수 & 보쌈 맛집</h3>${entries}</section>`);
+  }
   function showNearby(){
     const places=[
       {name:'고양국가대표야구훈련장',travel:{km:0.8,car:3,walk:11},note:'월드베이스볼클래식(WBC)과 아시안게임에 나서는 야구 대표팀을 위해 대화동에 마련한 구장이에요. 학교 야구팀과 사회인 야구팀도 이 그라운드에서 훈련하고 경기를 치러요.'},
@@ -483,7 +497,7 @@ window.GuildMap = (() => {
   function bind(){
     document.querySelectorAll('[data-camp]').forEach(b=>{b.onclick=()=>openCamp(b.dataset.camp);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCamp(b.dataset.camp);}};});
     document.querySelectorAll('[data-arrival]').forEach(b=>b.onclick=()=>arrival());
-    const guides={notices:showNotices,location:arrival,nearby:showNearby};
+    const guides={notices:showNotices,location:arrival,nearby:showNearby,dining:showDining};
     document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=guides[b.dataset.guide]);
   }
   return {render,bind,arrival,showNotices};

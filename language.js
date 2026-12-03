@@ -1,5 +1,17 @@
 window.GuildLanguage = (() => {
   const english = new Map(Object.entries({
+    "주변 맛집": "Local Eats",
+    "🍜 일산 대표 칼국수 & 보쌈 맛집": "🍜 Ilsan favorites for kalguksu & bossam",
+    "일산점 지도": "Ilsan branch map",
+    "덕이점 지도": "Deogi branch map",
+    "등촌샤브칼국수 본점": "Deungchon Shabu Kalguksu · Main Branch",
+    "설명이 필요 없는 ‘본점의 품격’, 얼큰한 국물과 볶음밥의 정석": "Spicy shabu-shabu broth and fried rice to finish. The original branch sets the standard.",
+    "봉이칼국수보쌈": "Bongi Kalguksu Bossam",
+    "푸짐한 굴보쌈에 불향 가득 쭈꾸미, 칼국수까지 완벽한 조합": "Pair a generous platter of oysters and boiled pork with smoky stir-fried baby octopus and knife-cut noodles.",
+    "덕이동 주막": "Deogi-dong Jumak",
+    "구수한 털레기수제비와 보리밥, 매콤한 쭈꾸미가 일품인 곳": "Come for the rustic hand-torn noodle soup, barley rice and spicy baby octopus.",
+    "일산칼국수 본점": "Ilsan Kalguksu · Main Branch",
+    "진하고 깊은 닭육수에 바지락이 어우러진 일산 대표 닭칼국수": "An Ilsan favorite for knife-cut noodles with clams in a rich chicken broth.",
     "주방에서 함께 차린 밥상이 라운지의 긴 수다로 이어지는 곳이에요. 오늘 머물 자리를 지도에서 골라보세요.": "A meal made together in the kitchen can turn into hours of conversation in the lounge. Tap the map to find your spot.",
     "단열재 마감을 마친 100평 남짓의 넓고 쾌적한 무료 실내 캠핑장이에요. 비가 와도 지붕 아래에서 캠핑을 즐길 수 있어요. 텐트 가져오셔도 됩니다!": "Bring your own tent! Our free indoor campsite has about 330 m² of insulated space, with plenty of room to pitch your tent and stay dry if it rains.",
     "함께 한 끼를 만드는 길드하우스의 부엌이에요. 메뉴를 고른 사람, 재료를 써는 사람, 맛을 보는 사람까지 한 팀이 되어 밥상을 차려봐요.": "This is where the guild cooks together. Pick a dish, chop a few ingredients or volunteer as the taste tester. There’s a part for everyone.",

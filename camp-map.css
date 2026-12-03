@@ -347,3 +347,6 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
   [data-guide="notices"] svg{transform-origin:35% 65%;animation:notice-wiggle 5.6s ease-in-out infinite}
   @keyframes notice-wiggle{0%,8%,16%,100%{transform:rotate(0)}4%{transform:rotate(-7deg)}12%{transform:rotate(-4deg)}}
 }
+
+.dining-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.dining-links a{font-size:13px;color:#46553f;text-underline-offset:3px}
+@media(max-width:420px){.abstract-guide>.map-shortcuts{gap:4px}.map-shortcuts .offsite-parking{min-width:0;flex:1;max-width:80px}}

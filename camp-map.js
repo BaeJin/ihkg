@@ -172,14 +172,14 @@ window.GuildMap = (() => {
   function insideIcon(id){
     const icons={
       table:'<rect x="-20" y="-48" width="40" height="96" rx="5"/><path d="M-32-33V-13M-32 13V33M32-33V-13M32 13V33M-10-60H10M-10 60H10"/>',
-      kitchen:'<g stroke="#945735"><path d="M-27-30V-9Q-27 3-17 3Q-7 3-7-9V-30M-17-30V-8M-17 3V32" stroke-width="4"/><path d="M15 32V-30Q30-17 27 7H15" fill="#e3b47f" stroke-width="3"/></g>',
+      kitchen:'<g stroke="#945735"><path class="dining-fork" d="M-27-30V-9Q-27 3-17 3Q-7 3-7-9V-30M-17-30V-8M-17 3V32" stroke-width="4"/><path class="dining-knife" d="M15 32V-30Q30-17 27 7H15" fill="#e3b47f" stroke-width="3"/></g>',
       pot:'<g stroke="#885139"><path d="M-24-3H24V14Q24 24 14 24H-14Q-24 24-24 14Z" fill="#dfa07d"/><path d="M-29-4H29M-24 2H-32V9H-24M24 2H32V9H24M-22-8Q0-23 22-8Z" fill="#e9bb92"/><path d="M-5-16Q0-25 5-16" stroke-width="3"/></g>',
       wc:'<g stroke="#477981"><rect x="-23" y="-26" width="14" height="30" rx="3" fill="#9ec9cc"/><path d="M-16 3H27Q25 19 9 20L13 28H-7L-4 17Q-15 13-16 3Z" fill="#d2e7e5"/><path d="M-10 0H27" stroke-width="4"/></g>',
       bed:'<g stroke="#68557c"><path d="M-34-19V23M34-2V23M-34 13H34" stroke-width="4"/><rect x="-28" y="-12" width="17" height="13" rx="4" fill="#f1e7ed"/><path d="M-8-10H24Q33-10 33-2V8H-32V1H-8Z" fill="#b8a7ce"/></g>',
       chair:'<g stroke="#776a58"><path d="M-21 4l-4-22q-1-6 5-6H0q5 0 6 5l4 19" fill="#cebfab"/><path d="M-21 0H21q6 0 6 6v7h-48Z" fill="#dfd2bf"/><path d="M-16 13l-4 13m38-13 4 13" stroke-width="3"/></g>',
       stove:'<g stroke="#574c42"><path d="M8-12V-35h7v23" fill="#756c62"/><rect x="-20" y="-13" width="41" height="31" rx="3" fill="#60594f"/><rect x="-14" y="-8" width="24" height="19" rx="2" fill="#382f28"/><path class="stove-flame" d="M-10 8q-4-5 3-12 0 5 3 5l3-7q8 12 0 15Z" fill="#e9a45d" stroke="none"/><path d="M14-3v6m-28 15-2 6m30-6 2 6" stroke-width="3"/></g>',
       tent:'<g stroke="#526b4f"><path d="M-38 28L0-32L38 28Z" fill="#a6bc8c"/><path d="M-16 28L0-6L16 28Z" fill="#eaedd3"/><path d="M0-32V-6M-44 28H44"/></g>',
-      music:'<g stroke="#845337" fill="#cf9253"><path d="M-13 18V-23L27-31V10M-13-12L27-20V-31L-13-23Z" stroke-width="3"/><ellipse cx="-22" cy="20" rx="10" ry="7"/><ellipse cx="18" cy="13" rx="10" ry="7"/></g>'
+      music:'<g class="lounge-notes" stroke="#845337" fill="#cf9253"><path d="M-13 18V-23L27-31V10M-13-12L27-20V-31L-13-23Z" stroke-width="3"/><ellipse cx="-22" cy="20" rx="10" ry="7"/><ellipse cx="18" cy="13" rx="10" ry="7"/></g><g class="lounge-little-note" opacity="0" stroke="#845337" fill="#cf9253"><ellipse cx="11" cy="-17" rx="5" ry="3.5"/><path d="M15-18v-13l6 3" fill="none" stroke-width="2.5"/></g>'
     };
     return `<g class="inside-furniture" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</g>`;
   }

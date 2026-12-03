@@ -355,3 +355,14 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
   .inside-plan .stove-flame{transform-box:fill-box;transform-origin:center bottom;animation:stove-glow 2.2s ease-in-out infinite alternate}
   @keyframes stove-glow{from{opacity:.78;transform:scale(.96,.88)}to{opacity:1;transform:scale(1,1.04)}}
 }
+
+@media (prefers-reduced-motion:no-preference){
+  .lounge-notes{transform-box:fill-box;transform-origin:center;animation:lounge-bob 9s ease-in-out infinite}
+  .lounge-little-note{animation:lounge-drift 9s ease-out infinite}
+  .dining-fork,.dining-knife{transform-box:fill-box;transform-origin:center bottom;animation:cutlery-cross 9s ease-in-out 4s infinite}
+  .dining-fork{--cutlery-angle:22deg}
+  .dining-knife{--cutlery-angle:-22deg}
+  @keyframes lounge-bob{0%,18%,100%{transform:none}7%{transform:translateY(-4px) rotate(-5deg)}}
+  @keyframes lounge-drift{0%,4%{opacity:0;transform:translate(0,0)}9%{opacity:.85}22%,100%{opacity:0;transform:translate(15px,-16px)}}
+  @keyframes cutlery-cross{0%,20%,100%{transform:rotate(0deg)}9%,12%{transform:rotate(var(--cutlery-angle))}}
+}

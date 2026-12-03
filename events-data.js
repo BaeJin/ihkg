@@ -44,6 +44,22 @@ const GuildEvents = (() => {
     if (!response.ok) throw new Error('HTTP '+response.status);
     return response.text();
   }
+  // Keep only translation text and its source, never participant data.
+  const recentKey = 'ihkg-recent-event-translations-v1';
+  const reuseMs = 5 * 60 * 1000;
+  const retryMs = 15 * 1000;
+  let recent = new Map();
+  try {
+    recent = new Map(JSON.parse(sessionStorage.getItem(recentKey) || '[]'));
+  } catch {}
+  function sourceKey(event) {
+    return JSON.stringify([event.id, event.name, event.desc]);
+  }
+  function pruneRecent() {
+    for (const [key, entry] of recent) {
+      if (!(entry?.until > Date.now())) recent.delete(key);
+    }
+  }
   let pendingRefresh;
   function refreshTranslations() {
     if (!pendingRefresh) {
@@ -67,20 +83,38 @@ const GuildEvents = (() => {
       const values = row.c.map(cell=>String(cell?.v ?? '').trim());
       return [values[0], values];
     }));
+    pruneRecent();
+    const missing = [];
     for (const event of events) {
       const match = cache.get(event.cacheId);
       event.nameEn = match && match[1]===event.name ? match[2] || '' : '';
       event.descEn = match && match[3]===event.desc ? match[4] || '' : '';
+      const entry = recent.get(sourceKey(event));
+      if (entry && (!event.cacheId || !entry.cacheId || event.cacheId===entry.cacheId)) {
+        event.nameEn ||= entry.nameEn || '';
+        event.descEn ||= entry.descEn || '';
+        continue;
+      }
+      if (!event.cacheId || !event.nameEn || (event.desc && !event.descEn) ||
+          (match && (match[3] || '') !== event.desc)) missing.push(event);
     }
-    if (onTranslations && window.IHKG_SIGNUP_URL && events.some(e=>!e.cacheId || !e.nameEn || (e.desc && !e.descEn))) {
+    if (onTranslations && window.IHKG_SIGNUP_URL && missing.length) {
       refreshTranslations().then(rows=>{
         const byId = new Map(rows.map(row=>[row.id,row]));
-        for (const event of events) {
+        for (const event of missing) {
           const row = byId.get(event.id);
-          if (!row) continue;
-          if (row.name === event.name) event.nameEn = row.nameEn;
-          if (row.desc === event.desc) event.descEn = row.descEn;
+          const sameSource = row && row.name===event.name && row.desc===event.desc;
+          if (sameSource) {
+            event.nameEn ||= row.nameEn || '';
+            event.descEn ||= row.descEn || '';
+          }
+          const complete = sameSource && event.nameEn && (!event.desc || event.descEn);
+          recent.set(sourceKey(event), {
+            cacheId:event.cacheId, nameEn:event.nameEn, descEn:event.descEn,
+            until:Date.now() + (complete ? reuseMs : retryMs)
+          });
         }
+        try { sessionStorage.setItem(recentKey, JSON.stringify([...recent])); } catch {}
         if (rows.length) onTranslations(events);
       });
     }

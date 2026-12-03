@@ -84,6 +84,11 @@ let events=[
 ];
 let eventState='loading', eventLoading=false;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let firstEventLoad;
+function loadEventsOnEntry(){
+  if(tab==='events' && !firstEventLoad)firstEventLoad=refreshEvents();
+  return firstEventLoad;
+}
 async function refreshEvents(){if(eventLoading)return;eventLoading=true;eventState='loading';if(tab==='events')render();try{events=await GuildEvents.load(updated=>{if(events===updated && tab==='events')render()});eventState='ready'}catch{eventState='error'}finally{eventLoading=false;if(tab==='events')render()}}
 function eventDays(){return [['all','ALL','전체'],...[...new Set(events.map(e=>e.day))].sort().map(d=>d==='pending'?[d,'TBD','미정']:[d,d.slice(5).replace('-','/'),['일','월','화','수','목','금','토'][new Date(d+'T12:00:00').getDay()]])]}
 
@@ -138,6 +143,26 @@ function row(event) {
 function list(){if(eventState==='loading'&&!events.length)return '<div class="empty" role="status">프로그램을 불러오는 중입니다…</div>';if(eventState==='error'&&!events.length)return '<div class="empty" role="alert">프로그램을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해주세요.</div>';return filtered().map(row).join('')||'<div class="empty">표시할 항목이 없어요.<br>검색어나 필터를 바꿔보세요.</div>'}
 function search(){return `<label class="search">⌕ <input id="query" aria-label="프로그램 검색" placeholder="Search events, camps…" value=""></label>`}
 function map(){return GuildMap.render()}
+let versionCheck;
+function registrationVersion(){
+  const url=window.IHKG_SIGNUP_URL;
+  const key='ihkg-registration-version:'+url;
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(key));
+    if(saved && Number.isInteger(saved.version) && saved.expires>Date.now())return Promise.resolve(saved.version);
+  }catch{}
+  if(!versionCheck){
+    versionCheck=fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)})
+      .then(async response=>{
+        if(!response.ok)throw new Error('Version check failed');
+        const info=await response.json();
+        if(info.service!=='ihkg-registration' || !Number.isInteger(info.version))throw new Error('Invalid registration service');
+        try{sessionStorage.setItem(key,JSON.stringify({version:info.version,expires:Date.now()+30*60*1000}));}catch{}
+        return info.version;
+      }).finally(()=>{versionCheck=null;});
+  }
+  return versionCheck;
+}
 function openEventForm(){
   const dialog=$('#detail'), body=$('#detailbody');
   body.innerHTML=`<form class="event-editor">
@@ -155,9 +180,8 @@ function openEventForm(){
     <p role="status"></p><div><button type="button" class="detail-action">닫기</button> <button type="submit" class="detail-action">등록하기</button></div></form>`;
   const form=body.querySelector('form'), fields=form.elements, status=form.querySelector('[role=status]');
   const submit=form.querySelector('[type=submit]');
-  fetch(window.IHKG_SIGNUP_URL,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)})
-    .then(response=>response.json()).then(info=>{
-      if(info.service==='ihkg-registration' && info.version<3){
+  registrationVersion().then(version=>{
+      if(version<3 && form.isConnected){
         submit.disabled=true;
         status.textContent='웹 등록 기능을 준비 중입니다. ';
         const link=document.createElement('a');
@@ -284,7 +308,7 @@ function bindPromotion(event){
   };
 }
 function detail(id){const event=events.find(e=>e.id===id);if(!event)return;const e=Object.fromEntries(Object.entries(event).map(([k,v])=>[k,escapeHTML(v)]));$('#detailbody').innerHTML=`<div class="details"><button class="close" style="position:static;color:inherit;float:right" aria-label="닫기">×</button>${eventSummary(e,'h2')}<button type="button" class="detail-action" id="copy-promotion">홍보문구 복사</button><div id="promotion-status" role="status"></div><p class="notice">프로그램과 일정은 변경될 수 있습니다.</p></div>`;$('#detail .close').onclick=()=>$('#detail').close();if(!$('#detail').open)$('#detail').showModal();bindPromotion(event);GuildSignup.mount(event)}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(location.hash==='#events' && tab!=='events')history.replaceState(null,'',location.pathname+location.search);query='';day='all';render()});$('#mode').onclick=()=>{tab=tab==='map'?'events':'map';render()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(location.hash==='#events' && tab!=='events')history.replaceState(null,'',location.pathname+location.search);query='';day='all';render();loadEventsOnEntry()});$('#mode').onclick=()=>{tab=tab==='map'?'events':'map';render();loadEventsOnEntry()};
 const detailDialog=$('#detail');
 function onBackdrop(event){
   if(event.target!==detailDialog)return false;
@@ -319,7 +343,7 @@ function openSharedDestination(){
 }
 window.addEventListener('hashchange',openSharedDestination);
 openSharedDestination();
-refreshEvents().then(()=>{
+if(tab==='events')loadEventsOnEntry().then(()=>{
   if(!promotedEvent || tab!=='events' || detailDialog.open)return;
   const match=events.find(event=>decodeURIComponent(event.id)===promotedEvent);
   if(match)detail(match.id);

@@ -360,9 +360,9 @@ a.community-link{cursor:pointer;text-decoration:none}a.community-link:hover{colo
   .lounge-notes{transform-box:fill-box;transform-origin:center;animation:lounge-bob 9s ease-in-out infinite}
   .lounge-little-note{animation:lounge-drift 9s ease-out infinite}
   .dining-fork,.dining-knife{transform-box:fill-box;transform-origin:center bottom;animation:cutlery-cross 9s ease-in-out 4s infinite}
-  .dining-fork{--cutlery-angle:22deg}
-  .dining-knife{--cutlery-angle:-22deg}
+  .dining-fork{--cutlery-angle:7deg}
+  .dining-knife{--cutlery-angle:-7deg}
   @keyframes lounge-bob{0%,18%,100%{transform:none}7%{transform:translateY(-4px) rotate(-5deg)}}
-  @keyframes lounge-drift{0%,4%{opacity:0;transform:translate(0,0)}9%{opacity:.85}22%,100%{opacity:0;transform:translate(15px,-16px)}}
+  @keyframes lounge-drift{0%,3%{opacity:0;transform:translate(0,0)}9%{opacity:1;transform:translate(8px,-6px)}28%{opacity:1;transform:translate(21px,-18px)}39%,100%{opacity:0;transform:translate(29px,-27px)}}
   @keyframes cutlery-cross{0%,20%,100%{transform:rotate(0deg)}9%,12%{transform:rotate(var(--cutlery-angle))}}
 }

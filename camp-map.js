@@ -384,14 +384,14 @@ window.GuildMap = (() => {
     draw();
   }
   function showNotices(){
-    const dialog=modal(`<article class="guild-notice">
+    modal(`<article class="guild-notice">
         <h2>준비물/참고사항</h2>
         <p>🌳 안녕하세요! <strong>길드하우스 D-1입니다!</strong></p>
         <p>이번 길드하우스의 콘셉트는 <strong>미니 버닝맨 × 동물의 숲</strong>, 낭만 가득한 농장 라이프입니다! 🏕️<br>
         글램핑과 캠핑 중심으로 운영할 예정이에요. 챙겨 오면 좋은 준비물을 출발 전에 한 번 확인해 주세요!</p>
         <h3>🎒 길드하우스 2배 즐기기 준비물</h3>
         <ul>
-          <li><strong>개인 수건과 세면도구</strong> · 농장에서는 샤워가 어려워요ㅠㅠ 필요하다면 다 같이 찜질방 가시죠! ㅎㅎ</li>
+          <li><strong>개인 수건과 세면도구</strong> · 농장에는 샤워실이 없어요ㅠㅠ 씻고 싶으시면 다 같이 찜질방 가시죠! ㅎㅎ 시원하게 몸을 담그고 싶다면 <a href="./?event=sheet-%EB%A1%B1%EC%A0%9C%EB%B9%84%ED%8B%B0%EC%9D%98%20%EB%B9%84%EA%B2%B0%21%20%ED%95%80%EB%9E%80%EB%93%9C%20%EC%9E%A5%EC%9E%91%EC%82%AC%EC%9A%B0%EB%82%98%2C%20%EC%BD%9C%EB%93%9C%ED%94%8C%EB%9F%B0%EC%A7%80%7C%ED%8F%B4">폴의 콜드플런지 이벤트</a>도 있어요!</li>
           <li><strong>개인 식기와 머그컵(텀블러)</strong> · 일회용품을 줄일 수 있도록 깨지지 않는 접시와 평소 쓰는 수저도 함께 챙겨 오시면 좋아요.</li>
           <li><strong>작은 쓰레기봉투</strong> · 봉투 하나씩 챙겨 와서 내가 만든 쓰레기는 담아 가져가 주세요.</li>
           <li><strong>개인 담요와 보온용품</strong> · 밤에 놀다 보면 쌀쌀하니 무릎담요 하나 챙기고, 옷도 따숩게 입고 오세용! 🧣</li>
@@ -401,7 +401,6 @@ window.GuildMap = (() => {
         <h3>그리고, 버닝맨의 문화</h3>
         <p>🍃 <strong>Leave No Trace!</strong><br>☕ <strong>Bring Your Own Mug</strong><br>🎁 <strong>Bring Your Gift</strong></p>
         <p>우리 모두가 조금씩 기여하며 함께 만들어가는 길드하우스가 되었으면 좋겠습니다💚</p>
-        <p>자세한 내용은 아래 공지글을 확인해 주세요.<br>👉 <a href="https://baejin.github.io/ihkg/n/" data-full-notice>홈페이지 공지 전체 보기</a></p>
         <p>내일 만나요!! 🙌</p>
       </article><hr><article class="guild-notice">
         <h2>🎁 12월 길드하우스 – Gifting Culture</h2>
@@ -432,10 +431,6 @@ window.GuildMap = (() => {
         <blockquote>What can I bring to the community?</blockquote>
         <p>이 질문 하나를 마음에 품고 이번 주말 길드하우스에서 만나요! 🙌</p>
       </article>`);
-    dialog.querySelector('[data-full-notice]').onclick=event=>{
-      event.preventDefault();
-      dialog.querySelector('article:last-of-type').scrollIntoView({block:'start'});
-    };
   }
   function showNearby(){
     const places=[

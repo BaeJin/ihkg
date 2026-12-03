@@ -134,9 +134,9 @@ window.GuildMap = (() => {
   function parkingLinks(){return `<div class="parking-simple location-parking">${parking.map((p,i)=>`<a href="${p.url||naver(p.name)}" target="_blank" rel="noopener"><span>주차 위치 ${i?'B':'A'} <small>(${p.name})</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div>`;}
   function shortcutButtons(){
     const shortcuts=[
-      ['notices','길하 공지사항','길하 공지사항','<path d="M5 13h7l13-7v20l-13-7H5z" fill="#dfc29a"/><path d="m8 19 2 8h4l-2-8M12 13v6M28 12l2-1m-2 6h2"/>'],
-      ['location','오시는 길','오시는 길','<path d="M3 7L11 3L21 7L29 3V25L21 29L11 25L3 29ZM11 3V25M21 7V29"/><circle cx="16" cy="14" r="3"/><path d="M16 17V21"/>'],
-      ['nearby','주변 놀거리','주변 놀거리','<circle cx="16" cy="16" r="13"/><path d="m22 10-4 8-8 4 4-8Z"/>'],
+      ['notices','길하 공지사항','길하 공지사항','<path d="M5 13h7l13-7v20l-13-7H5z" fill="#bb694d" stroke="#71503b"/><path d="m8 19 2 8h4l-2-8M12 13v6M28 12l2-1m-2 6h2"/>'],
+      ['location','오시는 길','오시는 길','<path d="M3 7L11 3L21 7L29 3V25L21 29L11 25L3 29ZM11 3V25M21 7V29" fill="#d8e2cc"/><circle cx="16" cy="14" r="3" fill="#fff3dc"/><path d="M16 17V21"/>'],
+      ['nearby','주변 놀거리','주변 놀거리','<circle cx="16" cy="16" r="13" fill="#d8e7e8"/><path d="m22 10-4 8-8 4 4-8Z" fill="#b5cfd0"/>'],
       ['dining','주변 맛집','주변 맛집','<path d="M3 16h26c-1 8-6 11-13 11S4 24 3 16Z" fill="#e7ca9e"/><path d="M11 28h10M12 14 24 4m-7 10 11-8M7 12c-3-3 3-4 0-7"/>']
     ];
     return shortcuts.map(([id,label,title,icon])=>

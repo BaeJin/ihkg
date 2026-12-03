@@ -384,20 +384,36 @@ window.GuildMap = (() => {
     draw();
   }
   function showNotices(){
-    modal(`<article class="guild-notice">
+    const dialog=modal(`<article class="guild-notice">
+        <h2>준비물/참고사항</h2>
+        <p>🌳 안녕하세요! <strong>길드하우스 D-1입니다!</strong></p>
+        <p>이번 길드하우스의 콘셉트는 <strong>미니 버닝맨 × 동물의 숲</strong>, 낭만 가득한 농장 라이프입니다! 🏕️<br>
+        글램핑과 캠핑 중심으로 운영할 예정이에요. 챙겨 오면 좋은 준비물을 출발 전에 한 번 확인해 주세요!</p>
+        <h3>🎒 길드하우스 2배 즐기기 준비물</h3>
+        <ul>
+          <li><strong>개인 수건과 세면도구</strong> · 농장에서는 샤워가 어려워요ㅠㅠ 필요하다면 다 같이 찜질방 가시죠! ㅎㅎ</li>
+          <li><strong>개인 식기와 머그컵(텀블러)</strong> · 일회용품을 줄일 수 있도록 깨지지 않는 접시와 평소 쓰는 수저도 함께 챙겨 오시면 좋아요.</li>
+          <li><strong>작은 쓰레기봉투</strong> · 봉투 하나씩 챙겨 와서 내가 만든 쓰레기는 담아 가져가 주세요.</li>
+          <li><strong>개인 담요와 보온용품</strong> · 밤에 놀다 보면 쌀쌀하니 무릎담요 하나 챙기고, 옷도 따숩게 입고 오세용! 🧣</li>
+        </ul>
+        <h3>🐶 반려동물 동반 가능!</h3>
+        <p>이번 길드하우스에는 반려동물도 함께 올 수 있어요!</p>
+        <h3>그리고, 버닝맨의 문화</h3>
+        <p>🍃 <strong>Leave No Trace!</strong><br>☕ <strong>Bring Your Own Mug</strong><br>🎁 <strong>Bring Your Gift</strong></p>
+        <p>우리 모두가 조금씩 기여하며 함께 만들어가는 길드하우스가 되었으면 좋겠습니다💚</p>
+        <p>자세한 내용은 아래 공지글을 확인해 주세요.<br>👉 <a href="https://baejin.github.io/ihkg/n/" data-full-notice>홈페이지 공지 전체 보기</a></p>
+        <p>내일 만나요!! 🙌</p>
+      </article><hr><article class="guild-notice">
         <h2>🎁 12월 길드하우스 – Gifting Culture</h2>
         <p>이번 12월 길드하우스에서는 버닝맨(Burning Man)의 문화를 조금 가져와 보려고 합니다.</p>
-        <p>이번 길드하우스의 콘셉트는 ‘미니 버닝맨 × 동물의 숲’이에요. 도심 속 농장에서 글램핑과 캠핑을 중심으로 운영해요.</p>
         <h3>✨ 1. Leave No Trace!</h3>
         <p>‘흔적을 남기지 않는다’는 우리가 떠난 뒤에도 농장이 처음 만난 모습 그대로일 수 있게 돌보자는 약속이에요. 돌아가기 전, 함께 쓴 식탁을 닦고 발밑에 떨어진 작은 포장지까지 한 번 살펴봐 주세요.</p>
         <p>농장에서 함께 보낼 하루를 위해, 이렇게 챙겨 오시면 좋아요.</p>
         <ul>
-          <li><strong>🧼 개인 수건과 세면도구</strong> — 농장에서는 샤워가 어려워요. 필요하다면 다 같이 근처 찜질방에 가요!</li>
           <li><strong>🗑️ 작은 쓰레기봉투</strong> — 봉투 하나씩 챙겨 와서 내가 만든 쓰레기는 담아 가져가 주세요.</li>
           <li><strong>🍴 개인 식기</strong> — 함께 나눠 먹을 음식이 많아요. 깨지지 않는 접시와 평소 쓰는 수저를 챙겨 오시면 일회용품을 줄일 수 있어요.</li>
           <li><strong>🧣 개인 담요와 보온용품</strong> — 해가 지면 농장 바람이 제법 쌀쌀해요. 저녁까지 도란도란 이야기 나눌 수 있게 무릎담요 하나 챙기고, 옷도 따숩게 입고 오세요! 🧥</li>
         </ul>
-        <p><strong>🐶 반려동물 동반 안내</strong><br>이번 길드하우스에는 반려동물도 함께 올 수 있어요!</p>
         <h3>☕ 2. Bring Your Own Mug</h3>
         <p>각자의 개성이 담긴 머그컵(텀블러)을 하나씩 가져와 주세요. 길드하우스에서 함께 커피도 마시고, 일회용품도 줄이고, 앞으로 나만의 길드하우스 컵으로 사용하면 좋겠습니다.</p>
         <h3>🎁 3. Bring Your Gift</h3>
@@ -416,6 +432,10 @@ window.GuildMap = (() => {
         <blockquote>What can I bring to the community?</blockquote>
         <p>이 질문 하나를 마음에 품고 이번 주말 길드하우스에서 만나요! 🙌</p>
       </article>`);
+    dialog.querySelector('[data-full-notice]').onclick=event=>{
+      event.preventDefault();
+      dialog.querySelector('article:last-of-type').scrollIntoView({block:'start'});
+    };
   }
   function showNearby(){
     const places=[
